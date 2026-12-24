@@ -1,0 +1,43 @@
+# REGLO landing page
+
+Public website of REGLO, the QHSE platform. The application itself lives in a
+separate repository.
+
+## Stack
+
+Next.js (App Router), TypeScript, Tailwind CSS v4, Hugeicons. Same versions,
+icons and buttons as the application.
+
+## Run it locally
+
+```
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+The site is served on http://localhost:3200.
+
+| Command                | Description      |
+| ---------------------- | ---------------- |
+| `npm run lint`         | ESLint           |
+| `npm run typecheck`    | TypeScript       |
+| `npm run format:check` | Prettier         |
+| `npm test`             | Unit tests       |
+| `npm run build`        | Production build |
+
+## Display font
+
+Titles use FinalSix. The file is not committed until its licence is confirmed:
+drop `FinalSix-Heavy.otf` in `public/fonts/final-six/`. Without it, titles fall
+back to Outfit Black.
+
+## Structure
+
+```
+src/app/                 page, layout, colour tokens (theme.css)
+src/components/ui/       button, icon
+src/components/layout/   header and mobile menu
+src/components/hero/     hero section
+src/lib/                 links, QHSE domains
+```
