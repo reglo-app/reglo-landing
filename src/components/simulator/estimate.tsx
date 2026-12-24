@@ -131,7 +131,7 @@ function Part({
                 {label}
             </dt>
             <dd className="flex flex-col gap-1.5">
-                <span className="text-[1.75rem] leading-tight font-bold text-brand-teal">
+                <span className="font-display text-[1.75rem] leading-tight font-black text-brand-teal">
                     {amount}
                 </span>
                 <span className="text-[0.9375rem] leading-snug text-green-600">
