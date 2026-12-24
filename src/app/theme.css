@@ -45,7 +45,7 @@
     --color-teal-700: #154a48;
 
     /* Glass bar as it looks on top of the hero, but opaque: over the
-       screenshot and the white sections the links stay as readable. */
+       screenshot the links stay as readable. */
     --color-glass-solid: #68ac9c;
 
     /* Borders and inactive parts on white. */
@@ -165,6 +165,19 @@
             linear-gradient(#000 0 0) content-box exclude,
             linear-gradient(#000 0 0);
         pointer-events: none;
+    }
+}
+
+/* The same bar over a white section: nearly opaque white, so that the text
+   passing under it does not disturb the links. */
+@utility glass-bar-light {
+    background-color: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0.5rem 2rem 0 rgba(11, 62, 63, 0.1);
+
+    &::before {
+        background: var(--color-line);
     }
 }
 

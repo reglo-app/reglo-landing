@@ -18,7 +18,7 @@ import { DEMO_URL, LOGIN_URL, NAV_LINKS } from "@/lib/links";
 const DESKTOP_QUERY = "(min-width: 71.875rem)";
 
 const ICON_BUTTON =
-    "flex size-11 items-center justify-center rounded-(--radius-button) text-white";
+    "flex size-11 items-center justify-center rounded-(--radius-button)";
 
 /** The content rises line by line, once the panel has started to unroll. */
 const ITEM = "animate-menu-item motion-reduce:animate-none";

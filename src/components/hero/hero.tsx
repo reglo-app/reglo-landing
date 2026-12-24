@@ -11,7 +11,10 @@ import { cn } from "@/lib/utils";
 export function Hero() {
     return (
         <section aria-labelledby="hero-title">
-            <div className="on-dark bg-green-panel relative isolate overflow-hidden rounded-b-3xl pt-[4.5rem] text-white md:rounded-b-[2.5rem] md:pt-20 xl:pt-[5.625rem]">
+            <div
+                data-dark-panel
+                className="on-dark bg-green-panel relative isolate overflow-hidden rounded-b-3xl pt-[4.5rem] text-white md:rounded-b-[2.5rem] md:pt-20 xl:pt-[5.625rem]"
+            >
                 <HeroBackground />
 
                 <div className="mx-auto mt-[2.375rem] flex flex-col items-center gap-[1.375rem] px-5 text-center md:mt-14 md:gap-6 xl:mt-16">

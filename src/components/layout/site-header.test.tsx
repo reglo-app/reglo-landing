@@ -39,6 +39,25 @@ describe("SiteHeader", () => {
         expect(header).not.toHaveAttribute("data-scrolled");
     });
 
+    it("turns white once the green hero is passed", () => {
+        render(
+            <>
+                <SiteHeader />
+                <div data-dark-panel data-testid="hero" />
+            </>,
+        );
+        const header = screen.getByRole("banner");
+        const hero = screen.getByTestId("hero");
+
+        hero.getBoundingClientRect = () => new DOMRect(0, -200, 1000, 900);
+        fireEvent.scroll(window);
+        expect(header).not.toHaveAttribute("data-light");
+
+        hero.getBoundingClientRect = () => new DOMRect(0, -900, 1000, 900);
+        fireEvent.scroll(window);
+        expect(header).toHaveAttribute("data-light");
+    });
+
     it("opens the mobile menu and closes it when a link is chosen", async () => {
         const user = userEvent.setup();
         render(<SiteHeader />);
