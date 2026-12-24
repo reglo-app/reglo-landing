@@ -1,0 +1,189 @@
+/*
+ * REGLO design tokens (Tailwind v4). Values come from the Figma file of the
+ * landing page. This is the only file allowed to contain colour values.
+ */
+
+/*
+ * FinalSix (display titles). The font file is not committed until the licence
+ * is confirmed (see README). Without it, titles fall back to Outfit Black.
+ */
+@font-face {
+    font-family: "FinalSix";
+    src: url("/fonts/final-six/FinalSix-Heavy.otf") format("opentype");
+    font-weight: 800 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    /* Remove Tailwind's default palette: only charter colours can be used. */
+    --color-*: initial;
+
+    /* --font-outfit is set by next/font in layout.tsx */
+    --font-sans: var(--font-outfit), system-ui, sans-serif;
+    --font-display: "FinalSix", var(--font-outfit), system-ui, sans-serif;
+
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+    --color-brand-teal: #0b3e3f;
+    --color-brand-green: #439985;
+    --color-brand-blue: #a3ceff;
+    --color-brand-yellow: #f2de05;
+
+    --color-flag-blue: #0055a4;
+    --color-flag-red: #ef4135;
+
+    /* Ribbon curve of the green panels. */
+    --color-mint: #58b6a0;
+    --color-green-50: #edf7f5;
+    --color-green-100: #e8f4f1;
+    --color-green-500: #34806f;
+    --color-green-600: #337566;
+    --color-green-700: #2c6e5f;
+    --color-green-800: #245247;
+    --color-teal-700: #154a48;
+
+    /* Glass bar as it looks on top of the hero, but opaque: over the
+       screenshot and the white sections the links stay as readable. */
+    --color-glass-solid: #68ac9c;
+
+    /* Borders and inactive parts on white. */
+    --color-line: #d3e0dd;
+    --color-line-strong: #6f8c89;
+    --color-track: #e3e2e2;
+
+    --color-danger: #b3261e;
+
+    --shadow-card: 0 1.5rem 3.75rem 0 rgba(11, 62, 63, 0.08);
+
+    --color-focus-ring: #1f5f9e;
+
+    /* QHSE domains */
+    --color-quality: var(--color-brand-teal);
+    --color-hygiene: var(--color-brand-blue);
+    --color-safety: var(--color-brand-yellow);
+    --color-environment: var(--color-brand-green);
+
+    /* 1150px: from here, the links fit in the top bar (no burger menu).
+       DESKTOP_QUERY in mobile-menu.tsx uses the same value. */
+    --breakpoint-xl: 71.875rem;
+
+    --ease-shrink: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --radius-md: 0.5rem;
+    --radius-button: 0.875rem;
+
+    --animate-step-in: step-in 400ms ease-out;
+    @keyframes step-in {
+        from {
+            opacity: 0;
+            transform: translateY(0.75rem);
+        }
+    }
+
+    /* Mobile menu: the panel unrolls from the top bar, then its content
+       rises line by line (delays are set in mobile-menu.tsx). */
+    --animate-menu-in: menu-in 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    --animate-menu-out: menu-out 350ms cubic-bezier(0.64, 0, 0.78, 0) forwards;
+    --animate-menu-item: menu-item 500ms cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+    --animate-menu-close: menu-close 500ms cubic-bezier(0.34, 1.56, 0.64, 1)
+        backwards;
+    @keyframes menu-in {
+        from {
+            clip-path: inset(0 0 100% 0 round 0 0 2.5rem 2.5rem);
+        }
+        to {
+            clip-path: inset(0 0 0 0 round 0);
+        }
+    }
+    @keyframes menu-out {
+        from {
+            clip-path: inset(0 0 0 0 round 0);
+        }
+        to {
+            clip-path: inset(0 0 100% 0 round 0 0 2.5rem 2.5rem);
+        }
+    }
+    @keyframes menu-item {
+        from {
+            opacity: 0;
+            transform: translateY(1.5rem);
+        }
+    }
+    @keyframes menu-close {
+        from {
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.5);
+        }
+    }
+}
+
+/* Green panels of the page (hero, mobile menu): green to deep teal. */
+@utility bg-green-panel {
+    background-color: var(--color-teal-700);
+    background-image: linear-gradient(
+        to bottom,
+        var(--color-brand-green),
+        var(--color-teal-700)
+    );
+}
+
+/* Primary button: deep teal to green. It ends on green-500, not brand-green,
+   to keep the white label readable (4.7:1). */
+@utility bg-brand-gradient {
+    background-image: linear-gradient(
+        to right,
+        var(--color-teal-700),
+        var(--color-green-500)
+    );
+}
+
+/* Frosted bar laid on a green panel (Figma "Glass" effect, light from the
+   top left): light fill, thin edge brighter on two opposite corners. */
+@utility glass-bar {
+    position: relative;
+    background-color: rgba(254, 247, 247, 0.2);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.6),
+            rgba(255, 255, 255, 0.15) 35%,
+            rgba(255, 255, 255, 0.15) 65%,
+            rgba(255, 255, 255, 0.6)
+        );
+        mask:
+            linear-gradient(#000 0 0) content-box exclude,
+            linear-gradient(#000 0 0);
+        pointer-events: none;
+    }
+}
+
+/* Bottom of the hero: the screenshot melts into the panel. */
+@utility bg-panel-fade {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(21, 74, 72, 0),
+        var(--color-teal-700)
+    );
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-focus-ring);
+        outline-offset: 2px;
+    }
+    /* On the green panels, the blue ring would not be visible enough. */
+    .on-dark :focus-visible {
+        outline-color: var(--color-white);
+    }
+}
