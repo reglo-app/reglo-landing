@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero/hero";
 import { BenefitsSection } from "@/components/benefits/benefits-section";
 import { FeaturesSection } from "@/components/features/features-section";
+import { JourneySection } from "@/components/journey/journey-section";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SimulatorSection } from "@/components/simulator/simulator-section";
 
@@ -13,6 +14,7 @@ export default function Home() {
                 <SimulatorSection />
                 <BenefitsSection />
                 <FeaturesSection />
+                <JourneySection />
             </main>
         </>
     );

@@ -7,6 +7,7 @@ export const SECTION_IDS = {
     simulator: "simulateur",
     benefits: "pourquoi-reglo",
     features: "solutions",
+    journey: "parcours",
     support: "partenaires",
     pricing: "tarifs",
     news: "ressources",
