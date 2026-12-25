@@ -176,7 +176,10 @@ function Tab({
     );
 }
 
-/** Page of the application, cut by the right and bottom edges of its frame. */
+/**
+ * Page of the application in a translucent white frame, cut by the right and
+ * bottom edges of the illustration.
+ */
 function AppScreen({
     screen: { alt, desktop, mobile },
     shown,
@@ -187,7 +190,7 @@ function AppScreen({
     return (
         <div
             className={cn(
-                "absolute top-[11%] left-[14%] w-[72%] overflow-hidden rounded-t-2xl shadow-capture ring-1 ring-white/30 transition-transform duration-700 ease-(--ease-shrink) motion-reduce:transition-none sm:top-[13%] sm:left-[8%] sm:w-[101%] sm:rounded-tr-none",
+                "absolute top-[11%] left-[14%] w-[72%] overflow-hidden rounded-t-2xl shadow-capture ring-[0.4375rem] ring-white/30 transition-transform duration-700 ease-(--ease-shrink) motion-reduce:transition-none sm:top-[13%] sm:left-[8%] sm:w-[101%] sm:rounded-tr-none sm:ring-[0.625rem]",
                 !shown && "translate-y-8",
             )}
         >
