@@ -38,6 +38,7 @@
     --color-mint: #58b6a0;
     --color-green-50: #edf7f5;
     --color-green-100: #e8f4f1;
+    --color-green-200: #bfe3db;
     --color-green-500: #34806f;
     --color-green-600: #337566;
     --color-green-700: #2c6e5f;
@@ -66,7 +67,8 @@
     --color-environment: var(--color-brand-green);
 
     /* 1150px: from here, the links fit in the top bar (no burger menu).
-       DESKTOP_QUERY in mobile-menu.tsx uses the same value. */
+       DESKTOP_QUERY in mobile-menu.tsx and SIDE_BY_SIDE in
+       benefit-panels.tsx use the same value. */
     --breakpoint-xl: 71.875rem;
 
     --ease-shrink: cubic-bezier(0.22, 1, 0.36, 1);

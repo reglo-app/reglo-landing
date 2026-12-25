@@ -1,10 +1,10 @@
 /**
  * Words underlined with the yellow marker stroke of the brand. The stroke goes
- * a little past the words, and the margin keeps it off the word before.
+ * a little past the words, and the margin keeps it off the words around.
  */
 export function Highlight({ children }: { children: string }) {
     return (
-        <span className="relative isolate ml-[0.1em] inline-block whitespace-nowrap">
+        <span className="relative isolate mx-[0.1em] inline-block whitespace-nowrap">
             <svg
                 aria-hidden="true"
                 viewBox="0 0 352 44"
