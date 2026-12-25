@@ -53,7 +53,7 @@ export function SiteHeader() {
                                 <li key={link.href}>
                                     <a
                                         href={link.href}
-                                        className="link-pill flex h-11 items-center rounded-full px-3.5 2xl:px-4"
+                                        className="link-pill flex h-11 items-center rounded-(--radius-button) px-3.5 2xl:px-4"
                                     >
                                         {link.label}
                                     </a>

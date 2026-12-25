@@ -25,8 +25,9 @@
 }
 
 /*
- * Links of the top bar: on hover and keyboard focus, a pill grows behind the
- * text with a slight bounce, and shrinks a little while pressed.
+ * Links of the top bar: on hover and keyboard focus, a shape with the radius
+ * of the buttons grows behind the text with a slight bounce, and shrinks a
+ * little while pressed.
  */
 @utility link-pill {
     position: relative;
@@ -37,7 +38,7 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        border-radius: 9999px;
+        border-radius: var(--radius-button);
         background-color: color-mix(
             in srgb,
             var(--color-brand-teal) 18%,
