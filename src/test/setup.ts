@@ -12,6 +12,12 @@ window.matchMedia = (query: string) =>
         removeListener: () => {},
     });
 
+// Nor IntersectionObserver: nothing is ever seen as on screen.
+window.IntersectionObserver = class {
+    observe() {}
+    disconnect() {}
+} as unknown as typeof IntersectionObserver;
+
 afterEach(() => {
     cleanup();
 });

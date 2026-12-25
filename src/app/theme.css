@@ -57,6 +57,8 @@
     --color-danger: #b3261e;
 
     --shadow-card: 0 1.5rem 3.75rem 0 rgba(11, 62, 63, 0.08);
+    /* Screenshots laid on a green panel. */
+    --shadow-capture: 0 1.125rem 2.75rem 0 rgba(5, 31, 31, 0.28);
 
     --color-focus-ring: #1f5f9e;
 
@@ -75,6 +77,14 @@
 
     --radius-md: 0.5rem;
     --radius-button: 0.875rem;
+
+    /* Time a tab stays open before the next one. */
+    --animate-tab-timer: tab-timer 5s linear;
+    @keyframes tab-timer {
+        from {
+            transform: scaleX(0);
+        }
+    }
 
     --animate-step-in: step-in 400ms ease-out;
     @keyframes step-in {
