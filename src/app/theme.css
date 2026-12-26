@@ -79,6 +79,7 @@
     --breakpoint-xl: 71.875rem;
 
     --ease-shrink: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.8, 0.64, 1);
 
     --radius-md: 0.5rem;
     --radius-button: 0.875rem;
@@ -196,6 +197,30 @@
             #1f5a54 45%,
             var(--color-brand-teal)
         );
+}
+
+/* Contact card of the footer: deep teal lit from below. It stays dark enough
+   for the white text at the bottom (4.7:1). */
+@utility bg-green-dusk {
+    background-image: linear-gradient(
+        170deg,
+        var(--color-brand-teal) 15%,
+        var(--color-green-500)
+    );
+}
+
+/* App icon in relief: lit from the top, with a soft shadow under it. */
+@utility bg-logo-tile {
+    background-image: linear-gradient(
+        160deg,
+        var(--color-mint),
+        var(--color-green-500) 55%,
+        var(--color-teal-700)
+    );
+    box-shadow:
+        inset 0 0.125rem 0.1875rem rgba(255, 255, 255, 0.55),
+        inset 0 -0.375rem 0.75rem rgba(5, 31, 31, 0.35),
+        0 1.25rem 2.25rem -0.25rem rgba(11, 62, 63, 0.4);
 }
 
 /* Primary button: deep teal to green. It ends on green-500, not brand-green,
