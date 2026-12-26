@@ -46,7 +46,7 @@ export function HeadcountSlider({ stop, onChange }: HeadcountSliderProps) {
                     value={stop}
                     aria-valuetext={`${headcount} salariés, formule ${planFor(headcount).name}`}
                     onChange={(event) => onChange(Number(event.target.value))}
-                    className="peer absolute inset-y-0 left-[calc(var(--start)-1rem)] z-20 m-0 h-full w-[calc(100%-var(--start)-var(--end)+2rem)] cursor-grab touch-pan-y appearance-none opacity-0 active:cursor-grabbing [&::-moz-range-thumb]:h-14 [&::-moz-range-thumb]:w-8 [&::-webkit-slider-thumb]:h-14 [&::-webkit-slider-thumb]:w-8 [&::-webkit-slider-thumb]:appearance-none"
+                    className="peer absolute inset-y-0 left-[calc(var(--start)-1rem)] z-20 m-0 h-full w-[calc(100%-var(--start)-var(--end)+2rem)] cursor-pointer touch-pan-y appearance-none opacity-0 [&::-moz-range-thumb]:h-14 [&::-moz-range-thumb]:w-8 [&::-webkit-slider-thumb]:h-14 [&::-webkit-slider-thumb]:w-8 [&::-webkit-slider-thumb]:appearance-none"
                 />
                 <span className="absolute inset-y-0 left-0 w-[calc(var(--place)+0.5rem)] rounded-l-2xl rounded-r-lg bg-brand-teal outline-offset-2 outline-focus-ring peer-focus-visible:outline-2" />
                 {HEADCOUNTS.map((count, index) => (
