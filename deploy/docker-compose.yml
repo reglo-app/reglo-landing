@@ -1,0 +1,25 @@
+# Copied to /srv/reglo-landing on the server at each deployment.
+name: reglo-landing
+
+services:
+    web:
+        image: ghcr.io/reglo-app/reglo-landing:${IMAGE_TAG:?Set IMAGE_TAG in .env}
+        container_name: landing-web
+        restart: unless-stopped
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    "wget -q --spider http://127.0.0.1:3000 || exit 1",
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 20s
+        networks:
+            - proxy
+
+# Shared with Caddy, which receives the visitors. No port is open here.
+networks:
+    proxy:
+        external: true

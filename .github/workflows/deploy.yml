@@ -1,0 +1,109 @@
+name: Deploy
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+concurrency:
+    group: deploy
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+env:
+    IMAGE: ghcr.io/reglo-app/reglo-landing
+    TARGET_DIR: /srv/reglo-landing
+
+jobs:
+    check:
+        name: Checks
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - run: npm ci
+            - run: npm run format:check
+            - run: npm run lint
+            - run: npx next typegen
+            - run: npm run typecheck
+            - run: npm test
+
+    build:
+        name: Build and push image
+        needs: check
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: docker/setup-buildx-action@v3
+
+            - uses: docker/login-action@v3
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            - uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  push: true
+                  tags: ${{ env.IMAGE }}:${{ github.sha }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+
+    deploy:
+        name: Deploy to server
+        needs: build
+        # Only main reaches the server, also when the run is started by hand.
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        environment:
+            name: prod
+            url: https://reglo.site
+        permissions:
+            contents: read
+            packages: read
+        env:
+            SERVER: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Configure SSH
+              env:
+                  SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+                  SSH_HOST: ${{ secrets.SSH_HOST }}
+              run: |
+                  mkdir -p ~/.ssh
+                  (umask 077 && echo "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key)
+                  ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+            - name: Copy compose file
+              run: scp -i ~/.ssh/deploy_key deploy/docker-compose.yml "$SERVER:$TARGET_DIR/docker-compose.yml"
+
+            - name: Deploy
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  echo "$GH_TOKEN" | ssh -i ~/.ssh/deploy_key "$SERVER" \
+                    "docker login ghcr.io -u ${{ github.actor }} --password-stdin"
+                  ssh -i ~/.ssh/deploy_key "$SERVER" bash -s <<'EOF'
+                  set -euo pipefail
+                  trap 'docker logout ghcr.io' EXIT
+                  cd ${{ env.TARGET_DIR }}
+                  touch .env
+                  grep -q '^IMAGE_TAG=' .env || echo 'IMAGE_TAG=' >> .env
+                  sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=${{ github.sha }}/" .env
+                  docker compose pull
+                  docker compose up -d --wait --wait-timeout 120
+                  docker image prune -f
+                  EOF

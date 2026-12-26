@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    // Only what the server needs, for the Docker image.
+    output: "standalone",
     images: {
         // 90: the product screenshots contain small text.
         qualities: [75, 90],

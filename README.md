@@ -41,3 +41,14 @@ src/components/layout/   header and mobile menu
 src/components/hero/     hero section
 src/lib/                 links, QHSE domains
 ```
+
+## Deployment
+
+Each push to `main` runs the **Deploy** workflow: checks, Docker image pushed to
+GitHub Container Registry, then restart on the server (`/srv/reglo-landing`).
+Caddy, shared with the application, sends `reglo.site` to the container: see
+`deploy/Caddyfile`.
+
+The GitHub environment `prod` holds the secrets `SSH_HOST`, `SSH_USER` and
+`SSH_PRIVATE_KEY`. To go back to a previous version, run the workflow of the
+last good commit again.

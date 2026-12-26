@@ -1,0 +1,9 @@
+# To add to /srv/caddy/Caddyfile on the server, once the DNS of both names
+# leads to the server (Caddy then asks for the HTTPS certificates).
+reglo.site {
+    reverse_proxy landing-web:3000
+}
+
+www.reglo.site {
+    redir https://reglo.site{uri} permanent
+}
