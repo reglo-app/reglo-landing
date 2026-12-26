@@ -19,10 +19,7 @@ export default function NotFound() {
             >
                 <Logo className="w-[58%] drop-shadow-md xl:w-[58%]" />
             </Link>
-            <p className="mt-9 text-lg font-semibold text-green-200">
-                Erreur 404
-            </p>
-            <h1 className="mt-3 font-display text-[min(9vw,4rem)] leading-[1.12] font-black tracking-[-0.01em] uppercase">
+            <h1 className="mt-10 font-display text-[min(9vw,4rem)] leading-[1.12] font-black tracking-[-0.01em] uppercase">
                 <span className="block">Cette page</span>{" "}
                 <span className="block">n’est pas réglo</span>
             </h1>
