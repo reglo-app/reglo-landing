@@ -10,6 +10,7 @@ export const SECTION_IDS = {
     journey: "parcours",
     support: "partenaires",
     pricing: "tarifs",
+    testimonials: "avis",
     news: "ressources",
     contact: "contact",
 } as const;

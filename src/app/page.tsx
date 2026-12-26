@@ -8,6 +8,7 @@ import { NewsSection } from "@/components/news/news-section";
 import { PricingSection } from "@/components/pricing/pricing-section";
 import { SimulatorSection } from "@/components/simulator/simulator-section";
 import { SupportSection } from "@/components/support/support-section";
+import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
 
 export default function Home() {
     return (
@@ -21,6 +22,7 @@ export default function Home() {
                 <JourneySection />
                 <SupportSection />
                 <PricingSection />
+                <TestimonialsSection />
                 <NewsSection />
             </main>
             <SiteFooter />
