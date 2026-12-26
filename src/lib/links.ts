@@ -47,11 +47,12 @@ export const SOCIAL_URLS = {
 
 export const DIAGNOSTIC_URL = `#${SECTION_IDS.simulator}`;
 
+/** Same order as the sections of the page. */
 export const NAV_LINKS = [
-    { label: "Tarifs", href: `#${SECTION_IDS.pricing}` },
-    { label: "Partenaires", href: `#${SECTION_IDS.support}` },
     { label: "Pourquoi Réglo ?", href: `#${SECTION_IDS.benefits}` },
     { label: "Solutions", href: `#${SECTION_IDS.features}` },
+    { label: "Partenaires", href: `#${SECTION_IDS.support}` },
+    { label: "Tarifs", href: `#${SECTION_IDS.pricing}` },
     { label: "Ressources", href: `#${SECTION_IDS.news}` },
 ] as const;
 
