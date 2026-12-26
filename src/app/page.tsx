@@ -3,6 +3,7 @@ import { BenefitsSection } from "@/components/benefits/benefits-section";
 import { FeaturesSection } from "@/components/features/features-section";
 import { JourneySection } from "@/components/journey/journey-section";
 import { SiteHeader } from "@/components/layout/site-header";
+import { NewsSection } from "@/components/news/news-section";
 import { PricingSection } from "@/components/pricing/pricing-section";
 import { SimulatorSection } from "@/components/simulator/simulator-section";
 import { SupportSection } from "@/components/support/support-section";
@@ -19,6 +20,7 @@ export default function Home() {
                 <JourneySection />
                 <SupportSection />
                 <PricingSection />
+                <NewsSection />
             </main>
         </>
     );
