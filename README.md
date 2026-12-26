@@ -35,7 +35,7 @@ back to Outfit Black.
 ## Structure
 
 ```
-src/app/                 page, layout, colour tokens (theme.css)
+src/app/                 page, 404, layout, share image, colour tokens (theme.css)
 src/components/ui/       button, icon
 src/components/layout/   header and mobile menu
 src/components/hero/     hero section

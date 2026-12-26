@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -8,12 +10,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-    title: {
-        template: "%s · Réglo",
-        default: "Réglo · La plateforme qui simplifie votre QHSE",
-    },
-    description:
-        "Réglo réunit diagnostic, plan d’actions, preuves et formations sur une seule plateforme pour vos objectifs Qualité, Hygiène-Santé, Sécurité et Environnement.",
+    metadataBase: new URL(SITE_URL),
+    title: { template: `%s · ${SITE_NAME}`, default: SITE_TITLE },
+    description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
