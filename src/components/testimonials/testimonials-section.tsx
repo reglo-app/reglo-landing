@@ -19,9 +19,6 @@ export function TestimonialsSection() {
             <div className="mt-10 md:mt-14">
                 <TestimonialFan />
             </div>
-            <p className="mt-7 text-center text-[0.9375rem] text-balance">
-                Exemples d’avis, en attendant ceux de nos premiers clients.
-            </p>
         </section>
     );
 }

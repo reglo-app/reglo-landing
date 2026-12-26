@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
-import { ArrowLeft02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 import {
     TESTIMONIALS,
@@ -9,7 +10,7 @@ import {
 } from "@/components/testimonials/testimonials";
 import { Icon, type IconSvg } from "@/components/ui/icon";
 import { useInView } from "@/hooks/use-in-view";
-import { DOMAINS, type Domain } from "@/lib/domains";
+import { type Domain } from "@/lib/domains";
 import { cn } from "@/lib/utils";
 
 /** Angle between two cards of the fan. */
@@ -17,6 +18,9 @@ const STEP_DEGREES = 16;
 
 /** Cards seen on each side. The next ones are hidden, ready to come in. */
 const VISIBLE_SIDES = 2;
+
+/** The list twice: some cards stay hidden, so they can change sides unseen. */
+const CARDS = [...TESTIMONIALS, ...TESTIMONIALS];
 
 /** Shorter moves of the finger are taps. */
 const SWIPE_PX = 40;
@@ -30,15 +34,15 @@ const CARD_COLORS: Record<Domain["key"], string> = {
 
 /** Place of a card around the active one, on a loop: ..., -1, 0, 1, ... */
 function offsetFrom(active: number, index: number) {
-    const count = TESTIMONIALS.length;
+    const count = CARDS.length;
     const forward = (index - active + count) % count;
     return forward > count / 2 ? forward - count : forward;
 }
 
 /**
  * Cards held like a fan: they all turn around the same point, far below. It
- * opens when it gets on screen. The
- * side cards and the swipe are shortcuts, the two buttons always work.
+ * opens when it gets on screen. The side cards and the swipe are shortcuts, the
+ * two buttons always work.
  */
 export function TestimonialFan() {
     const [active, setActive] = useState(0);
@@ -47,10 +51,7 @@ export function TestimonialFan() {
     const open = useInView(listRef);
 
     const move = (step: 1 | -1) =>
-        setActive(
-            (current) =>
-                (current + step + TESTIMONIALS.length) % TESTIMONIALS.length,
-        );
+        setActive((current) => (current + step + CARDS.length) % CARDS.length);
 
     // One place for the tap and the swipe: a swipe also ends with a click,
     // which would move the cards a second time.
@@ -77,17 +78,17 @@ export function TestimonialFan() {
                 }}
                 className="relative isolate mx-auto h-[25rem] w-full max-w-[18.5rem] touch-pan-y select-none md:h-[28rem] md:max-w-[22.5rem]"
             >
-                {TESTIMONIALS.map((testimonial, index) => {
+                {CARDS.map((testimonial, index) => {
                     const offset = offsetFrom(active, index);
                     const distance = Math.abs(offset);
                     return (
                         <li
-                            key={testimonial.quote}
+                            key={index}
                             aria-hidden={offset !== 0}
                             onPointerDown={(event) => press(event, offset)}
                             style={{
                                 rotate: `${open ? offset * STEP_DEGREES : 0}deg`,
-                                zIndex: TESTIMONIALS.length - distance,
+                                zIndex: CARDS.length - distance,
                             }}
                             className={cn(
                                 "absolute inset-0 origin-[50%_360%] rounded-3xl bg-brand-blue md:rounded-4xl transition-[rotate,opacity] duration-800 ease-(--ease-shrink) motion-reduce:transition-none",
@@ -107,12 +108,12 @@ export function TestimonialFan() {
             </ul>
             <div className="mt-8 flex justify-center gap-3 md:mt-10">
                 <ArrowButton
-                    icon={ArrowLeft02Icon}
+                    icon={ArrowLeft01Icon}
                     label="Avis précédent"
                     onClick={() => move(-1)}
                 />
                 <ArrowButton
-                    icon={ArrowRight02Icon}
+                    icon={ArrowRight01Icon}
                     label="Avis suivant"
                     onClick={() => move(1)}
                 />
@@ -121,9 +122,7 @@ export function TestimonialFan() {
     );
 }
 
-function TestimonialCard({ quote, job, sector, domain }: Testimonial) {
-    const { icon, discClass } = DOMAINS.find(({ key }) => key === domain)!;
-
+function TestimonialCard({ quote, job, sector, photo, domain }: Testimonial) {
     return (
         <figure
             className={cn(
@@ -135,14 +134,12 @@ function TestimonialCard({ quote, job, sector, domain }: Testimonial) {
                 «&nbsp;{quote}&nbsp;»
             </blockquote>
             <figcaption className="flex items-center gap-3.5">
-                <span
-                    className={cn(
-                        "flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-white",
-                        discClass,
-                    )}
-                >
-                    <Icon icon={icon} className="size-5.5" />
-                </span>
+                <Image
+                    src={photo}
+                    alt=""
+                    draggable={false}
+                    className="size-15 shrink-0 rounded-full border-2 border-white bg-green-200 object-cover"
+                />
                 <span className="leading-[1.3]">
                     <span className="block text-[1.0625rem] font-semibold">
                         {job}
@@ -170,7 +167,7 @@ function ArrowButton({
             onClick={onClick}
             className="flex size-13 items-center justify-center rounded-full bg-white/55 text-brand-teal transition-colors duration-300 hover:bg-brand-teal hover:text-white"
         >
-            <Icon icon={icon} className="size-6" />
+            <Icon icon={icon} className="size-7" />
         </button>
     );
 }

@@ -45,12 +45,17 @@ describe("TestimonialFan", () => {
         const user = userEvent.setup();
         render(<TestimonialFan />);
 
-        await user.click(screen.getByText(new RegExp(TESTIMONIALS[1].quote)));
+        const [sideCard] = screen.getAllByText(
+            new RegExp(TESTIMONIALS[1].quote),
+        );
+        await user.click(sideCard);
 
         expect(shown()).toContain(TESTIMONIALS[1].quote);
     });
 
-    it("has enough cards to hide the ones that change sides", () => {
-        expect(TESTIMONIALS.length).toBeGreaterThanOrEqual(7);
+    it("has a different face on each visible card", () => {
+        const faces = new Set(TESTIMONIALS.map(({ photo }) => photo));
+
+        expect(faces.size).toBeGreaterThanOrEqual(5);
     });
 });
