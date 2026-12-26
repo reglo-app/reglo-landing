@@ -199,7 +199,7 @@
         );
 }
 
-/* Contact card of the footer: deep teal lit from below. It stays dark enough
+/* Footer: deep teal lit from below. It stays dark enough
    for the white text at the bottom (4.7:1). */
 @utility bg-green-dusk {
     background-image: linear-gradient(

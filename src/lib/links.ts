@@ -74,16 +74,10 @@ export const FOOTER_LINKS = [
             { label: "Le parcours", href: `#${SECTION_IDS.journey}` },
         ],
     },
-    {
-        title: "Informations légales",
-        // The application already publishes these pages, without a login.
-        links: [
-            { label: "Mentions légales", href: `${APP_URL}/mentions-legales` },
-            { label: "Confidentialité", href: `${APP_URL}/confidentialite` },
-            {
-                label: "Charte d’utilisation",
-                href: `${APP_URL}/charte-utilisation`,
-            },
-        ],
-    },
+] as const;
+
+/** The application already publishes these pages, without a login. */
+export const LEGAL_LINKS = [
+    { label: "Mentions légales", href: `${APP_URL}/mentions-legales` },
+    { label: "Confidentialité", href: `${APP_URL}/confidentialite` },
 ] as const;

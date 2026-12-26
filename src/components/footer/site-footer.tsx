@@ -1,64 +1,123 @@
-import { ContactCard } from "@/components/footer/contact-card";
+import { Mail01Icon } from "@hugeicons/core-free-icons";
+
+import { ContactInvite } from "@/components/footer/contact-invite";
 import { NewsletterForm } from "@/components/footer/newsletter-form";
-import { Wordmark } from "@/components/footer/wordmark";
+import { SocialLogo } from "@/components/footer/social-logos";
 import { Logo } from "@/components/layout/logo";
-import { FOOTER_LINKS } from "@/lib/links";
+import { Icon } from "@/components/ui/icon";
+import {
+    CONTACT_EMAIL,
+    FOOTER_LINKS,
+    LEGAL_LINKS,
+    SOCIAL_URLS,
+} from "@/lib/links";
+import { cn } from "@/lib/utils";
+
+const SOCIALS = [
+    { label: "LinkedIn", network: "linkedin" },
+    { label: "Instagram", network: "instagram" },
+] as const;
+
+const ICON_LINK =
+    "flex size-11 items-center justify-center rounded-xl bg-brand-teal/35 transition-colors duration-300 hover:bg-brand-teal/60";
 
 export function SiteFooter() {
     return (
-        <footer className="overflow-x-clip px-3 pt-10 md:px-5 md:pt-12">
-            <div className="mx-auto max-w-[112rem]">
-                <div className="relative grid grid-cols-1 gap-3 lg:grid-cols-[21rem_1fr] xl:grid-cols-[27rem_1fr] lg:gap-4">
-                    <ContactCard />
+        <footer
+            data-dark-panel
+            className="on-dark bg-green-dusk px-5 pt-12 pb-6 text-white md:px-10 md:pt-16 xl:px-20 xl:pt-20 xl:pb-7"
+        >
+            {/* The columns share the bottom edge of the demo button. */}
+            <div className="grid grid-cols-1 gap-14 md:items-end md:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
+                <div className="flex flex-col items-start gap-7 md:max-lg:col-span-2 xl:gap-8">
                     <LogoTile />
-                    <div className="flex flex-col justify-between gap-12 rounded-3xl bg-green-50 p-5 min-[22.5rem]:p-6 lg:min-h-[27rem] xl:rounded-4xl xl:p-9">
-                        <nav
-                            aria-label="Pied de page"
-                            className="grid grid-cols-[1.2fr_1fr] gap-x-3 min-[22.5rem]:grid-cols-2 min-[22.5rem]:gap-x-6 gap-y-8 sm:flex sm:gap-x-12 lg:gap-x-8 xl:gap-x-20 2xl:gap-x-28"
-                        >
-                            {FOOTER_LINKS.map(({ title, links }) => (
-                                <div key={title}>
-                                    <h2 className="whitespace-nowrap text-green-600 xl:text-[1.0625rem]">
-                                        {title}
-                                    </h2>
-                                    <ul className="mt-2">
-                                        {links.map(({ label, href }) => (
-                                            <li key={label} className="py-1.5">
-                                                <a
-                                                    href={href}
-                                                    className="link-underline text-[1.0625rem] font-medium whitespace-nowrap xl:text-[1.1875rem]"
-                                                >
-                                                    {label}
-                                                </a>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </nav>
-                        <div className="flex gap-x-8 gap-y-10 max-sm:flex-col-reverse sm:items-end sm:justify-between">
-                            <div className="text-[0.9375rem] leading-normal xl:text-base text-green-600">
-                                <p>© {new Date().getFullYear()} Réglo</p>
-                                <p>Solution 100&nbsp;% française</p>
-                            </div>
-                            <NewsletterForm className="w-full sm:max-w-[24rem] xl:max-w-[30rem]" />
-                        </div>
-                    </div>
+                    <ContactInvite className="max-sm:w-full" />
                 </div>
-                {/* The cards cover the top of the letters. */}
-                <Wordmark className="relative -z-10 -mt-2" />
+                <nav
+                    aria-label="Pied de page"
+                    className="grid grid-cols-2 gap-x-6 md:-mb-1.5 md:grid-cols-[auto_auto] md:gap-x-12 2xl:gap-x-20"
+                >
+                    {FOOTER_LINKS.map(({ title, links }) => (
+                        <div key={title}>
+                            <h2 className="text-[0.9375rem] font-semibold tracking-[0.04em] whitespace-nowrap text-green-200 uppercase">
+                                {title}
+                            </h2>
+                            <ul className="mt-2">
+                                {links.map(({ label, href }) => (
+                                    <li key={label} className="py-1.5">
+                                        <a
+                                            href={href}
+                                            className="link-underline text-[1.0625rem] font-medium whitespace-nowrap xl:text-[1.1875rem]"
+                                        >
+                                            {label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </nav>
+                <NewsletterForm className="w-full max-w-[30rem] md:justify-self-end" />
+            </div>
+
+            <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/20 pt-6 text-[0.9375rem] xl:mt-14 xl:text-base">
+                <p>© {new Date().getFullYear()} Réglo - Tous droits réservés</p>
+                <div className="flex flex-wrap items-center gap-x-7 gap-y-5">
+                    <ul className="flex flex-wrap gap-x-7 gap-y-2">
+                        {LEGAL_LINKS.map(({ label, href }) => (
+                            <li key={label}>
+                                <a href={href} className="link-underline">
+                                    {label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    <ul className="flex gap-2">
+                        <li>
+                            <a
+                                href={`mailto:${CONTACT_EMAIL}`}
+                                className={cn(
+                                    ICON_LINK,
+                                    "w-auto gap-2.5 px-3.5 font-medium max-[22.5rem]:gap-1.5 max-[22.5rem]:px-2.5",
+                                )}
+                            >
+                                <Icon
+                                    icon={Mail01Icon}
+                                    className="size-5.5 shrink-0"
+                                />
+                                {CONTACT_EMAIL}
+                            </a>
+                        </li>
+                        {SOCIALS.map(({ label, network }) => (
+                            <li key={label}>
+                                <a
+                                    href={SOCIAL_URLS[network]}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label={`${label} (nouvel onglet)`}
+                                    className={ICON_LINK}
+                                >
+                                    <SocialLogo
+                                        network={network}
+                                        className="size-5"
+                                    />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </footer>
     );
 }
 
-/** App icon laid over the top right corner of the cards: back to the top of the page. */
+/** App icon in relief: back to the top of the page. It tilts on hover. */
 function LogoTile() {
     return (
         <a
             href="#"
             aria-label="Retour en haut de la page"
-            className="bg-logo-tile absolute -top-9 right-6 flex size-24 max-[22.5rem]:-top-8 max-[22.5rem]:right-3 max-[22.5rem]:size-18 max-[22.5rem]:rounded-[1.25rem] rotate-12 items-center justify-center rounded-[1.625rem] text-white transition-transform duration-500 ease-(--ease-bounce) hover:-translate-y-2 hover:-rotate-6 motion-reduce:transition-none sm:right-8 sm:size-28 sm:rounded-[1.875rem] lg:right-4 xl:-top-11 xl:right-6 xl:size-34 xl:rounded-[2.25rem]"
+            className="bg-logo-tile flex size-18 shrink-0 items-center justify-center rounded-[1.25rem] transition-transform duration-500 ease-(--ease-bounce) hover:-translate-y-1.5 hover:rotate-12 motion-reduce:transition-none xl:size-24 xl:rounded-[1.625rem]"
         >
             <Logo className="w-[58%] drop-shadow-md xl:w-[58%]" />
         </a>
