@@ -6,19 +6,19 @@ import { STEPS } from "@/components/journey/steps";
 import { cn } from "@/lib/utils";
 
 /** Left edge of each step, in % of the list. */
-const PHONE = [0, 6, 0, 6];
-const WIDE = [12, 2, 46, 18];
+const PHONE = [0, 12, 0, 12];
+const WIDE = [34, 0, 46, 10];
 
 /**
- * Line through the numbers, one row of 100 units between two of them. It
- * leaves a number straight down and only turns below its text.
+ * Line through the numbers, one row of 100 units between two of them: a wide
+ * S that turns a little later than halfway, to go round the text on its way.
  */
 const line = (places: number[]) =>
     places
         .slice(1)
         .reduce(
             (path, x, i) =>
-                `${path}C${places[i]} ${(i + 1) * 100} ${x} ${i * 100 + 70} ${x} ${(i + 1) * 100}`,
+                `${path}C${places[i]} ${i * 100 + 74} ${x} ${i * 100 + 50} ${x} ${(i + 1) * 100}`,
             `M${places[0]} 0`,
         );
 
@@ -75,7 +75,7 @@ export function JourneyPath() {
     return (
         <ol
             ref={listRef}
-            className="relative mx-auto mt-24 max-w-[62rem] [--row:18.5rem] max-[22.5rem]:[--row:21rem] md:mt-32 md:[--row:22.5rem]"
+            className="relative mx-auto mt-24 max-w-[66rem] [--row:21rem] max-[22.5rem]:[--row:25rem] md:mt-32 md:[--row:32rem]"
         >
             <Line places={PHONE} className="md:hidden" />
             <Line places={WIDE} className="max-md:hidden" />
@@ -101,7 +101,7 @@ export function JourneyPath() {
                             {index + 1}
                         </span>
                         <div className="pt-1">
-                            <h3 className="font-display text-[1.75rem] leading-[1.25] font-black tracking-[-0.01em] uppercase max-[22.5rem]:text-2xl md:text-[2.5rem] md:leading-[1.1]">
+                            <h3 className="font-display text-[1.75rem] leading-[1.25] font-black tracking-[-0.01em] uppercase max-[22.5rem]:text-2xl md:text-4xl md:leading-[1.2] xl:text-[2.5rem] xl:leading-[1.1]">
                                 {title}
                             </h3>
                             <p className="mt-2 max-w-[29rem] text-[1.0625rem] leading-normal text-pretty md:mt-3 md:text-lg">
