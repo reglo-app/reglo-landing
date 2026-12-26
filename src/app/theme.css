@@ -91,6 +91,16 @@
         }
     }
 
+    /* Number that changes while a slider moves. */
+    --animate-value-in: value-in 260ms ease-out;
+    @keyframes value-in {
+        from {
+            opacity: 0;
+            filter: blur(0.375rem);
+            transform: translateY(0.3em);
+        }
+    }
+
     --animate-step-in: step-in 400ms ease-out;
     @keyframes step-in {
         from {
