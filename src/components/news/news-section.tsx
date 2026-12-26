@@ -39,6 +39,7 @@ export function NewsSection() {
                         <span className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-linear-to-t from-teal-700 from-45% to-transparent md:hidden" />
                     </NewsCard>
                     <NewsCard
+                        id={SECTION_IDS.guide}
                         item={GUIDE}
                         className="min-h-[16rem] bg-brand-blue"
                     >

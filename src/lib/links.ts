@@ -2,7 +2,7 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.reglo.site";
 
 export const LOGIN_URL = `${APP_URL}/login`;
 
-/** Anchors of the page sections, shared by the links and the sections. */
+/** Anchors of the page, shared by the links and the sections. */
 export const SECTION_IDS = {
     simulator: "simulateur",
     benefits: "pourquoi-reglo",
@@ -12,15 +12,21 @@ export const SECTION_IDS = {
     pricing: "tarifs",
     testimonials: "avis",
     news: "ressources",
+    guide: "guide-qhse",
     contact: "contact",
 } as const;
 
-export const DEMO_URL = `#${SECTION_IDS.contact}`;
+/** The footer: contact details, newsletter and social networks. */
+export const CONTACT_URL = `#${SECTION_IDS.contact}`;
 /** Same address as in the legal pages of the application. */
 export const CONTACT_EMAIL = "contact@reglo.site";
 
-const BOOKING_SUBJECT = "Demande de démo Réglo";
-const BOOKING_BODY = [
+export const LOCATION = "Angers, France";
+
+export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOCATION)}`;
+
+const DEMO_SUBJECT = "Demande de démo Réglo";
+const DEMO_BODY = [
     "Bonjour,",
     "",
     "Je souhaite réserver une démo de Réglo.",
@@ -31,7 +37,7 @@ const BOOKING_BODY = [
 ].join("\r\n");
 
 /** E-mail already filled in: there is no booking tool yet. */
-export const BOOKING_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(BOOKING_SUBJECT)}&body=${encodeURIComponent(BOOKING_BODY)}`;
+export const DEMO_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(DEMO_SUBJECT)}&body=${encodeURIComponent(DEMO_BODY)}`;
 
 /** Same for the newsletter: the visitor sends the request by e-mail. */
 export function newsletterUrl(email: string) {
@@ -70,6 +76,7 @@ export const FOOTER_LINKS = [
         title: "Ressources",
         links: [
             { label: "Actualités", href: `#${SECTION_IDS.news}` },
+            { label: "Guide QHSE", href: `#${SECTION_IDS.guide}` },
             { label: "Simulateur", href: `#${SECTION_IDS.simulator}` },
             { label: "Le parcours", href: `#${SECTION_IDS.journey}` },
         ],

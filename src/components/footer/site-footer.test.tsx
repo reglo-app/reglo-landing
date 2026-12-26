@@ -43,11 +43,18 @@ describe("SiteFooter", () => {
         }
     });
 
-    it("gives the contact address next to the social networks", () => {
+    it("gives the e-mail address and the city", () => {
         render(<SiteFooter />);
 
         expect(
             screen.getByRole("link", { name: "contact@reglo.site" }),
         ).toHaveAttribute("href", "mailto:contact@reglo.site");
+
+        const maps = screen.getByRole("link", {
+            name: /Angers, France/,
+        });
+        const url = new URL(maps.getAttribute("href") ?? "");
+        expect(url.hostname).toBe("www.google.com");
+        expect(url.searchParams.get("query")).toBe("Angers, France");
     });
 });

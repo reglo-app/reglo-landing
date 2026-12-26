@@ -24,7 +24,7 @@ export function NewsletterForm({ className }: { className?: string }) {
         <form onSubmit={subscribe} className={cn("relative", className)}>
             <label
                 htmlFor="newsletter-email"
-                className="block text-[1.375rem] leading-[1.25] font-medium sm:text-2xl sm:leading-[1.25] lg:text-[1.375rem] xl:text-2xl xl:leading-[1.25] 2xl:text-[1.8125rem] 2xl:leading-[1.25]"
+                className="block text-[1.375rem] leading-[1.25] font-medium sm:text-[24px]"
             >
                 <span className="block text-green-200">L’actualité QHSE,</span>{" "}
                 <span className="block text-balance">

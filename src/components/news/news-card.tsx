@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 
 type NewsCardProps = {
     item: NewsItem;
+    /** Anchor, for a link that leads straight to the card. */
+    id?: string;
     /** The interview: large, white text on green. */
     featured?: boolean;
     /** Decorative picture, placed by the caller. */
@@ -21,6 +23,7 @@ type NewsCardProps = {
  */
 export function NewsCard({
     item,
+    id,
     featured = false,
     children,
     className,
@@ -29,8 +32,9 @@ export function NewsCard({
 
     return (
         <article
+            id={id}
             className={cn(
-                "group/news @container relative isolate flex flex-col overflow-hidden rounded-3xl p-5 sm:p-6 lg:p-7 xl:rounded-4xl xl:p-9",
+                "group/news @container relative scroll-mt-6 isolate flex flex-col overflow-hidden rounded-3xl p-5 sm:p-6 lg:p-7 xl:rounded-4xl xl:p-9",
                 featured && "on-dark text-white",
                 className,
             )}
