@@ -95,6 +95,21 @@
     button:not(:disabled) {
         cursor: pointer;
     }
+    /* Selected text: white on green. The green panels set another green, so
+       that the selection stays visible on them. */
+    ::selection {
+        background-color: var(--selection, var(--color-green-600));
+        color: var(--color-white);
+    }
+    .on-dark {
+        --selection: var(--color-brand-teal);
+    }
+    .on-dark.bg-brand-teal {
+        --selection: var(--color-green-600);
+    }
+    .bg-green-dusk {
+        --selection: var(--color-brand-green);
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -14,6 +14,7 @@ window.matchMedia = (query: string) =>
 
 // Nor IntersectionObserver: nothing is ever seen as on screen.
 window.IntersectionObserver = class {
+    unobserve() {}
     observe() {}
     disconnect() {}
 } as unknown as typeof IntersectionObserver;
