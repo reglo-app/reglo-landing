@@ -4,6 +4,7 @@ import { FeaturesSection } from "@/components/features/features-section";
 import { JourneySection } from "@/components/journey/journey-section";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SimulatorSection } from "@/components/simulator/simulator-section";
+import { SupportSection } from "@/components/support/support-section";
 
 export default function Home() {
     return (
@@ -15,6 +16,7 @@ export default function Home() {
                 <BenefitsSection />
                 <FeaturesSection />
                 <JourneySection />
+                <SupportSection />
             </main>
         </>
     );
