@@ -45,10 +45,9 @@ export function newsletterUrl(email: string) {
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Inscription à la newsletter Réglo")}&body=${encodeURIComponent(body)}`;
 }
 
-/** TODO: use the pages of the company once the accounts are created. */
 export const SOCIAL_URLS = {
-    linkedin: "https://www.linkedin.com/",
-    instagram: "https://www.instagram.com/",
+    linkedin: "https://www.linkedin.com/company/reglo-qhse",
+    instagram: "https://www.instagram.com/reglo.qhse/",
 } as const;
 
 export const DIAGNOSTIC_URL = `#${SECTION_IDS.simulator}`;
