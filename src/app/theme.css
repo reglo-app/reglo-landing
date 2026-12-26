@@ -44,6 +44,11 @@
     --color-green-700: #2c6e5f;
     --color-green-800: #245247;
     --color-teal-700: #154a48;
+    /* Gradients behind the screenshots. The brand yellow is too strong on
+       such a large area. */
+    --color-blue-500: #5a94dc;
+    --color-yellow-200: #f8ee9c;
+    --color-yellow-400: #efd557;
 
     /* Glass bar as it looks on top of the hero, but opaque: over the
        screenshot the links stay as readable. */
@@ -57,7 +62,7 @@
     --color-danger: #b3261e;
 
     --shadow-card: 0 1.5rem 3.75rem 0 rgba(11, 62, 63, 0.08);
-    /* Screenshots laid on a green panel. */
+    /* Screenshots laid on a coloured panel. */
     --shadow-capture: 0 1.125rem 2.75rem 0 rgba(5, 31, 31, 0.28);
 
     --color-focus-ring: #1f5f9e;

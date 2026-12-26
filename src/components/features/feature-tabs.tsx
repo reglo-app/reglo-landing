@@ -70,15 +70,17 @@ export function FeatureTabs({ children }: { children: React.ReactNode }) {
                 </div>
             </div>
 
-            {/* The panels share one cell, over the same green background: only
-                the screenshots change. */}
+            {/* The panels share one cell, over one background that takes the
+                colours of the open tab. */}
             <div className="mt-5 grid sm:mx-auto sm:w-full sm:max-w-[50rem] xl:mx-0 xl:mt-0 xl:max-w-none">
                 <div
                     aria-hidden="true"
-                    className={cn(STAGE, "bg-green-panel self-end")}
-                >
-                    <Curve />
-                </div>
+                    className={cn(
+                        STAGE,
+                        "self-end bg-linear-160 transition-colors duration-600 ease-out motion-reduce:transition-none",
+                        FEATURES[active].gradientClass,
+                    )}
+                />
                 {FEATURES.map((feature, index) => (
                     <div
                         key={feature.key}
@@ -177,8 +179,8 @@ function Tab({
 }
 
 /**
- * Page of the application in a translucent white frame, cut by the right and
- * bottom edges of the illustration.
+ * Page of the application in a translucent white frame, as far from the top as
+ * from the left of the illustration, and cut by its right and bottom edges.
  */
 function AppScreen({
     screen: { alt, desktop, mobile },
@@ -190,7 +192,7 @@ function AppScreen({
     return (
         <div
             className={cn(
-                "absolute top-[11%] left-[14%] w-[72%] overflow-hidden rounded-t-2xl shadow-capture ring-[0.4375rem] ring-white/30 transition-transform duration-700 ease-(--ease-shrink) motion-reduce:transition-none sm:top-[13%] sm:left-[8%] sm:w-[101%] sm:rounded-tr-none sm:ring-[0.625rem]",
+                "absolute top-[11%] left-[14%] w-[72%] overflow-hidden rounded-t-2xl shadow-capture ring-[0.4375rem] ring-white/40 transition-transform duration-700 ease-(--ease-shrink) motion-reduce:transition-none sm:top-[14.55%] sm:left-[12%] sm:w-[95%] sm:rounded-tr-none sm:ring-[0.625rem]",
                 !shown && "translate-y-8",
             )}
         >
@@ -207,24 +209,5 @@ function AppScreen({
                 className="h-auto w-full sm:hidden"
             />
         </div>
-    );
-}
-
-/** Ribbon of the brand, passing behind the screen. */
-function Curve() {
-    return (
-        <svg
-            viewBox="0 0 880 312"
-            preserveAspectRatio="none"
-            fill="none"
-            className="absolute top-[4%] -left-[8.6%] h-[27.7%] w-[117%] overflow-visible stroke-mint sm:top-[4%] sm:-left-[5%] sm:h-[47.3%] sm:w-[110%]"
-        >
-            <path
-                d="M0 311.982C170 291.982 190 -28.018 400 1.982C610 31.982 520 471.982 880 241.982"
-                vectorEffect="non-scaling-stroke"
-                strokeLinecap="round"
-                className="stroke-[1.125rem] sm:stroke-[1.75rem]"
-            />
-        </svg>
     );
 }
