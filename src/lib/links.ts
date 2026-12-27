@@ -16,6 +16,12 @@ export const SECTION_IDS = {
     contact: "contact",
 } as const;
 
+/** Top of the home page. */
+export const HOME_URL = "/#";
+
+/** Back to the list of articles. */
+export const NEWS_URL = `/#${SECTION_IDS.news}`;
+
 /** The footer: contact details, newsletter and social networks. */
 export const CONTACT_URL = `#${SECTION_IDS.contact}`;
 /** Same address as in the legal pages of the application. */
@@ -46,32 +52,35 @@ export const SOCIAL_URLS = {
 
 export const DIAGNOSTIC_URL = `#${SECTION_IDS.simulator}`;
 
-/** Same order as the sections of the page. */
+/**
+ * Links of the header and the footer. They start with a slash because they are
+ * also used on the articles. Same order as the sections of the home page.
+ */
 export const NAV_LINKS = [
-    { label: "Pourquoi Réglo ?", href: `#${SECTION_IDS.benefits}` },
-    { label: "Solutions", href: `#${SECTION_IDS.features}` },
-    { label: "Partenaires", href: `#${SECTION_IDS.support}` },
-    { label: "Tarifs", href: `#${SECTION_IDS.pricing}` },
-    { label: "Ressources", href: `#${SECTION_IDS.news}` },
+    { label: "Pourquoi Réglo ?", href: `/#${SECTION_IDS.benefits}` },
+    { label: "Solutions", href: `/#${SECTION_IDS.features}` },
+    { label: "Partenaires", href: `/#${SECTION_IDS.support}` },
+    { label: "Tarifs", href: `/#${SECTION_IDS.pricing}` },
+    { label: "Ressources", href: `/#${SECTION_IDS.news}` },
 ] as const;
 
 export const FOOTER_LINKS = [
     {
         title: "Découvrir",
         links: [
-            { label: "Solutions", href: `#${SECTION_IDS.features}` },
-            { label: "Pourquoi Réglo ?", href: `#${SECTION_IDS.benefits}` },
-            { label: "Tarifs", href: `#${SECTION_IDS.pricing}` },
-            { label: "Partenaires", href: `#${SECTION_IDS.support}` },
+            { label: "Solutions", href: `/#${SECTION_IDS.features}` },
+            { label: "Pourquoi Réglo ?", href: `/#${SECTION_IDS.benefits}` },
+            { label: "Tarifs", href: `/#${SECTION_IDS.pricing}` },
+            { label: "Partenaires", href: `/#${SECTION_IDS.support}` },
         ],
     },
     {
         title: "Ressources",
         links: [
-            { label: "Actualités", href: `#${SECTION_IDS.news}` },
-            { label: "Guide QHSE", href: `#${SECTION_IDS.guide}` },
-            { label: "Simulateur", href: `#${SECTION_IDS.simulator}` },
-            { label: "Le parcours", href: `#${SECTION_IDS.journey}` },
+            { label: "Actualités", href: `/#${SECTION_IDS.news}` },
+            { label: "Guide QHSE", href: `/#${SECTION_IDS.guide}` },
+            { label: "Simulateur", href: `/#${SECTION_IDS.simulator}` },
+            { label: "Le parcours", href: `/#${SECTION_IDS.journey}` },
         ],
     },
 ] as const;

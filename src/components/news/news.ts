@@ -1,9 +1,11 @@
-import {
-    Download01Icon,
-    News01Icon,
-    PlayIcon,
-} from "@hugeicons/core-free-icons";
+import { Download01Icon } from "@hugeicons/core-free-icons";
 
+import {
+    ARTICLE_POST,
+    INTERVIEW_POST,
+    postPath,
+    type Post,
+} from "@/components/blog/posts";
 import { type IconSvg } from "@/components/ui/icon";
 import { CONTACT_URL } from "@/lib/links";
 
@@ -14,17 +16,14 @@ export type NewsItem = {
     action: { label: string; href: string };
 };
 
-/**
- * Provisional titles. The interview, the guide and the article do not exist
- * yet: until they do, their links lead to the footer.
- */
-export const INTERVIEW: NewsItem = {
-    type: "Interview",
-    icon: PlayIcon,
-    title: "Une journée avec Jean, référent HSE sur les chantiers",
-    action: { label: "Voir l’interview", href: CONTACT_URL },
-};
+function fromPost(post: Post, label: string): NewsItem {
+    const { type, icon, title } = post;
+    return { type, icon, title, action: { label, href: postPath(post) } };
+}
 
+export const INTERVIEW = fromPost(INTERVIEW_POST, "Voir l’interview");
+
+/** The guide does not exist yet: until it does, its link leads to the footer. */
 export const GUIDE: NewsItem = {
     type: "Guide",
     icon: Download01Icon,
@@ -32,9 +31,4 @@ export const GUIDE: NewsItem = {
     action: { label: "Télécharger le guide", href: CONTACT_URL },
 };
 
-export const ARTICLE: NewsItem = {
-    type: "Article",
-    icon: News01Icon,
-    title: "Document\u00a0unique\u00a0: quand\u00a0le\u00a0mettre à\u00a0jour\u00a0?",
-    action: { label: "Lire l’article", href: CONTACT_URL },
-};
+export const ARTICLE = fromPost(ARTICLE_POST, "Lire l’article");

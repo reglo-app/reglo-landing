@@ -5,20 +5,25 @@ import { Logo } from "@/components/layout/logo";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { useOnDarkPanel } from "@/hooks/use-on-dark-panel";
 import { useScrolled } from "@/hooks/use-scrolled";
-import { DEMO_URL, LOGIN_URL, NAV_LINKS } from "@/lib/links";
+import { DEMO_URL, HOME_URL, LOGIN_URL, NAV_LINKS } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 /** Middle of the bar, in pixels from the top of the window. */
 const BAR_MIDDLE = 48;
+
+type SiteHeaderProps = {
+    /** False when the page does not start with a green panel. */
+    startsOnDark?: boolean;
+};
 
 /**
  * Top bar, always visible. Once the page is scrolled, only the empty space in
  * its middle closes: height and spacing stay the same. It is green glass with
  * white text on the green panels, white with dark text on the white sections.
  */
-export function SiteHeader() {
+export function SiteHeader({ startsOnDark = true }: SiteHeaderProps) {
     const scrolled = useScrolled();
-    const light = !useOnDarkPanel(BAR_MIDDLE);
+    const light = !useOnDarkPanel(BAR_MIDDLE, startsOnDark);
 
     return (
         <header
@@ -41,7 +46,7 @@ export function SiteHeader() {
                 )}
             >
                 <div className="flex items-center gap-12">
-                    <a href="#" aria-label="Réglo, haut de la page">
+                    <a href={HOME_URL} aria-label="Réglo, accueil">
                         <Logo />
                     </a>
                     <nav

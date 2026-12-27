@@ -19,17 +19,17 @@ describe("SiteFooter", () => {
         }
     });
 
-    it("only links to sections that exist on the page", () => {
+    it("only links to sections that exist on the home page", () => {
         render(<SiteFooter />);
 
         const nav = screen.getByRole("navigation", { name: "Pied de page" });
         const anchors = within(nav)
             .getAllByRole("link")
             .map((link) => link.getAttribute("href") ?? "")
-            .filter((href) => href.startsWith("#"));
+            .filter((href) => href.startsWith("/#"));
         expect(anchors.length).toBeGreaterThan(0);
         for (const anchor of anchors) {
-            expect(Object.values(SECTION_IDS)).toContain(anchor.slice(1));
+            expect(Object.values(SECTION_IDS)).toContain(anchor.slice(2));
         }
     });
 

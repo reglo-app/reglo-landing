@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
 
+import { postPath, POSTS } from "@/components/blog/posts";
 import { SITE_URL } from "@/lib/site";
 
-/** The site has a single page: add the next ones here. */
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [{ url: SITE_URL }];
+    return [
+        { url: SITE_URL },
+        ...POSTS.map((post) => ({
+            url: `${SITE_URL}${postPath(post)}`,
+            lastModified: post.date,
+        })),
+    ];
 }
