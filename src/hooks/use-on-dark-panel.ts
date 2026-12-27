@@ -11,9 +11,10 @@ function subscribe(onChange: () => void) {
 
 /**
  * True while a panel marked with `data-dark-panel` is under the line at `y`
- * pixels from the top of the window. The page starts on the hero, a dark one.
+ * pixels from the top of the window. `initial` is the answer on the server,
+ * where nothing can be measured.
  */
-export function useOnDarkPanel(y: number) {
+export function useOnDarkPanel(y: number, initial: boolean) {
     return useSyncExternalStore(
         subscribe,
         () =>
@@ -23,6 +24,6 @@ export function useOnDarkPanel(y: number) {
                     return top <= y && bottom > y;
                 },
             ),
-        () => true,
+        () => initial,
     );
 }

@@ -39,8 +39,15 @@ src/app/                 page, 404, layout, share image, colour tokens (theme.cs
 src/components/ui/       button, icon
 src/components/layout/   header and mobile menu
 src/components/hero/     hero section
+src/components/blog/     articles and interviews
 src/lib/                 links, QHSE domains
 ```
+
+## Blog
+
+Each post is served on `/blog/<slug>`. To add one, write its text in
+`src/components/blog/content/`, then describe it in `posts.ts` (badge, title,
+date, picture or YouTube video). The page and the sitemap follow.
 
 ## Newsletter
 
