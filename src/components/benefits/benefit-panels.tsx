@@ -135,7 +135,7 @@ function PanelCard({
                         ) : (
                             <span
                                 aria-hidden="true"
-                                className="font-display text-[2.125rem] leading-none font-black xl:self-start xl:text-[4.25rem]"
+                                className="text-[2.25rem] leading-none font-black xl:self-start xl:text-[4.5rem]"
                             >
                                 50h
                             </span>
@@ -254,10 +254,10 @@ function HoursGained() {
     return (
         <p className="flex items-baseline gap-2 text-lg font-semibold whitespace-nowrap max-[22.5rem]:gap-1.5 max-[22.5rem]:text-base md:flex-wrap md:gap-x-3 xl:mt-3 xl:text-[1.375rem]">
             <span className="font-medium md:basis-full">jusqu’à</span>{" "}
-            <span className="font-display text-[min(20vw,5rem)] leading-[0.95] font-black tracking-[-0.02em] max-[22.5rem]:text-5xl xl:text-[7rem]">
+            <span className="text-[min(21vw,5.25rem)] leading-[0.95] font-black tracking-[-0.02em] max-[22.5rem]:text-[3.25rem] xl:text-[7.5rem]">
                 50h
             </span>{" "}
-            <span>gagnées*</span>
+            <span>gagnées</span>
         </p>
     );
 }

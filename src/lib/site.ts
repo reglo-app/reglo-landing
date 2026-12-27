@@ -6,7 +6,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Réglo";
-export const SITE_TITLE = "Réglo · La plateforme qui simplifie votre QHSE";
+export const SITE_TITLE = "Réglo - La plateforme qui simplifie votre QHSE";
 export const SITE_DESCRIPTION =
     "Réglo réunit diagnostic, plan d’actions, preuves et formations sur une seule plateforme pour vos objectifs Qualité, Hygiène-Santé, Sécurité et Environnement.";
 

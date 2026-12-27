@@ -25,9 +25,6 @@ export function BenefitsSection() {
             <div className="relative -mx-5 mt-7 px-5 md:mt-12 xl:-mx-12 xl:px-12">
                 <Ribbon />
                 <BenefitPanels />
-                <p className="mx-auto mt-5 max-w-[86rem] text-center text-sm xl:text-right xl:text-[0.9375rem]">
-                    * Estimation, source à préciser
-                </p>
             </div>
         </section>
     );
