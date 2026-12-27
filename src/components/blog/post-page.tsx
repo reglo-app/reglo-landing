@@ -1,8 +1,14 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { ArrowLeft02Icon } from "@hugeicons/core-free-icons";
+import * as motion from "motion/react-client";
 
 import { formatPostDate, type Post } from "@/components/blog/posts";
+import { ReadingBar } from "@/components/blog/reading-bar";
+import { RisingText } from "@/components/blog/rising-text";
 import { VideoPlayer } from "@/components/blog/video-player";
+import { ZoomingPicture } from "@/components/blog/zooming-picture";
+import { reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { SectionBadge } from "@/components/ui/section-badge";
@@ -24,26 +30,32 @@ const PROSE = [
     "[&_a]:font-medium [&_a]:underline [&_a]:decoration-brand-green [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:decoration-brand-teal",
 ].join(" ");
 
-/** Article, interview...: badge, title, date, large media, then the text. */
+/**
+ * Article, interview...: badge, title, date, large media, then the text. The
+ * top of the page is animated in CSS, so that it does not wait for the scripts.
+ */
 export function PostPage({ post }: { post: Post }) {
     const { type, icon, title, date, media, Content } = post;
 
     return (
         <article className="px-5 pt-28 pb-20 md:pt-36 md:pb-28">
+            <ReadingBar />
             <header className="mx-auto flex max-w-[50rem] flex-col items-center text-center">
-                <SectionBadge icon={icon}>{type}</SectionBadge>
+                <div className="animate-word-in motion-reduce:animate-none">
+                    <SectionBadge icon={icon}>{type}</SectionBadge>
+                </div>
                 <h1 className="mt-5 text-[min(8.4vw,3.25rem)] leading-[1.14] font-semibold tracking-[-0.02em] text-balance md:mt-6">
-                    {title}
+                    <TitleWords title={title} />
                 </h1>
                 <time
                     dateTime={date}
-                    className="mt-4 text-base font-medium text-green-700 md:mt-5 md:text-lg"
+                    className="mt-4 animate-word-in text-base font-medium text-green-700 [animation-delay:500ms] motion-reduce:animate-none md:mt-5 md:text-lg"
                 >
                     {formatPostDate(date)}
                 </time>
             </header>
 
-            <figure className="mx-auto mt-9 max-w-[64rem] md:mt-12">
+            <figure className="animate-media-in motion-reduce:animate-none [animation-delay:350ms] mx-auto mt-9 max-w-[64rem] md:mt-12">
                 <div className={MEDIA_FRAME}>
                     {media.kind === "video" ? (
                         <VideoPlayer
@@ -53,14 +65,16 @@ export function PostPage({ post }: { post: Post }) {
                             sizes={MEDIA_SIZES}
                         />
                     ) : (
-                        <Image
-                            src={media.image}
-                            alt={media.alt}
-                            fill
-                            preload
-                            sizes={MEDIA_SIZES}
-                            className="object-cover"
-                        />
+                        <ZoomingPicture>
+                            <Image
+                                src={media.image}
+                                alt={media.alt}
+                                fill
+                                preload
+                                sizes={MEDIA_SIZES}
+                                className="object-cover"
+                            />
+                        </ZoomingPicture>
                     )}
                 </div>
                 {media.kind === "video" && (
@@ -70,18 +84,57 @@ export function PostPage({ post }: { post: Post }) {
                 )}
             </figure>
 
-            <div className={`mx-auto mt-10 max-w-[44rem] md:mt-14 ${PROSE}`}>
+            <RisingText
+                className={`mx-auto mt-10 max-w-[44rem] md:mt-14 ${PROSE}`}
+            >
                 <Content />
-            </div>
+            </RisingText>
 
-            <div className="mt-14 flex justify-center md:mt-18">
-                <Button asChild variant="outline">
+            <motion.div
+                {...reveal()}
+                className="mt-14 flex justify-center md:mt-18"
+            >
+                <Button asChild variant="outline" className="group/back">
                     <a href={NEWS_URL}>
-                        <Icon icon={ArrowLeft02Icon} />
+                        <Icon
+                            icon={ArrowLeft02Icon}
+                            className="transition-transform duration-300 ease-out group-hover/back:-translate-x-1 motion-reduce:transition-none"
+                        />
                         Toutes nos actualités
                     </a>
                 </Button>
-            </div>
+            </motion.div>
         </article>
     );
+}
+
+/**
+ * The words come in one after the other. Those joined by a no-break space stay
+ * on the same line.
+ */
+function TitleWords({ title }: { title: string }) {
+    const groups = title.split(" ").map((group) => group.split("\u00a0"));
+    const rank = (group: number, word: number) =>
+        groups.slice(0, group).flat().length + word;
+
+    return groups.map((words, group) => (
+        <Fragment key={group}>
+            {group > 0 && " "}
+            <span className="whitespace-nowrap">
+                {words.map((word, index) => (
+                    <Fragment key={index}>
+                        {index > 0 && "\u00a0"}
+                        <span
+                            style={{
+                                animationDelay: `${80 + rank(group, index) * 45}ms`,
+                            }}
+                            className="inline-block animate-word-in motion-reduce:animate-none"
+                        >
+                            {word}
+                        </span>
+                    </Fragment>
+                ))}
+            </span>
+        </Fragment>
+    ));
 }

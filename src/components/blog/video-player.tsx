@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { PlayIcon } from "@hugeicons/core-free-icons";
 
+import { ZoomingPicture } from "@/components/blog/zooming-picture";
 import { Icon } from "@/components/ui/icon";
 
 type VideoPlayerProps = {
@@ -47,14 +48,16 @@ export function VideoPlayer({
             aria-label={`Lire la vidéo : ${title}`}
             className="group/play absolute inset-0 flex size-full items-center justify-center rounded-[inherit] focus-visible:-outline-offset-4"
         >
-            <Image
-                src={poster}
-                alt=""
-                fill
-                preload
-                sizes={sizes}
-                className="object-cover"
-            />
+            <ZoomingPicture>
+                <Image
+                    src={poster}
+                    alt=""
+                    fill
+                    preload
+                    sizes={sizes}
+                    className="object-cover"
+                />
+            </ZoomingPicture>
             <span className="relative flex size-14 items-center justify-center rounded-full bg-brand-yellow text-brand-teal shadow-capture transition-transform duration-500 ease-(--ease-bounce) group-hover/play:scale-110 motion-reduce:transition-none md:size-20">
                 <Icon
                     icon={PlayIcon}

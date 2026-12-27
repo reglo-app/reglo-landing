@@ -60,6 +60,7 @@ The opening of the home page plays on the first visit and on a reload.
 Each post is served on `/blog/<slug>`. To add one, write its text in
 `src/components/blog/content/`, then describe it in `posts.ts` (badge, title,
 date, picture or YouTube video). The page and the sitemap follow.
+The text stays plain HTML: the template animates it.
 
 ## Newsletter
 
