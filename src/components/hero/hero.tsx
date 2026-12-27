@@ -1,7 +1,9 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import * as motion from "motion/react-client";
 
 import { HeroBackground } from "@/components/hero/hero-background";
 import { ProductPreview } from "@/components/hero/product-preview";
+import { arrive } from "@/components/intro/intro";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { DOMAINS } from "@/lib/domains";
@@ -18,8 +20,11 @@ export function Hero() {
                 <HeroBackground />
 
                 <div className="mx-auto mt-[2.375rem] flex flex-col items-center gap-[1.375rem] px-5 text-center md:mt-14 md:gap-6 xl:mt-16">
-                    <FrenchBadge />
-                    <h1
+                    <motion.div {...arrive("rise")}>
+                        <FrenchBadge />
+                    </motion.div>
+                    <motion.h1
+                        {...arrive("rise", 0.05)}
                         id="hero-title"
                         className="font-display text-[min(calc((100vw-3.5rem)/8.1),3.5rem)] leading-[1.08] font-black tracking-[-0.01em] uppercase md:text-[min(6.2vw,4rem)] md:leading-[1.1]"
                     >
@@ -34,8 +39,11 @@ export function Hero() {
                             <DomainDiscs />
                             QHSE
                         </span>
-                    </h1>
-                    <p className="max-w-[20.375rem] text-[1.0625rem] leading-[1.48] md:max-w-[min(78%,42.5rem)] md:text-xl md:leading-normal md:text-white/88">
+                    </motion.h1>
+                    <motion.p
+                        {...arrive("rise", 0.1)}
+                        className="max-w-[20.375rem] text-[1.0625rem] leading-[1.48] md:max-w-[min(78%,42.5rem)] md:text-xl md:leading-normal md:text-white/88"
+                    >
                         Réglo réunit diagnostic, plan d’actions, preuves et
                         formations sur une seule plateforme.
                         <span className="max-md:hidden">
@@ -43,8 +51,11 @@ export function Hero() {
                             Suivez vos progrès en direct, sans tableur ni prise
                             de tête.
                         </span>
-                    </p>
-                    <div className="flex gap-3 max-md:w-full max-md:max-w-[26.25rem] max-md:flex-col md:gap-4">
+                    </motion.p>
+                    <motion.div
+                        {...arrive("rise", 0.15)}
+                        className="flex gap-3 max-md:w-full max-md:max-w-[26.25rem] max-md:flex-col md:gap-4"
+                    >
                         <Button asChild variant="highlight">
                             <a href={DIAGNOSTIC_URL}>
                                 Faire mon diagnostic gratuit
@@ -54,12 +65,15 @@ export function Hero() {
                         <Button asChild variant="glass">
                             <a href={DEMO_URL}>Demander une démo</a>
                         </Button>
-                    </div>
+                    </motion.div>
                 </div>
 
-                <div className="mt-9 flex justify-center md:mt-12">
+                <motion.div
+                    {...arrive("surge", 0.5)}
+                    className="mt-9 flex justify-center md:mt-12"
+                >
                     <ProductPreview />
-                </div>
+                </motion.div>
                 <div
                     aria-hidden="true"
                     className="bg-panel-fade pointer-events-none absolute inset-x-0 bottom-0 h-[11.875rem] xl:h-[16.25rem]"
@@ -89,16 +103,17 @@ function FrenchBadge() {
 function DomainDiscs() {
     return (
         <span aria-hidden="true" className="flex shrink-0 md:text-[0.8em]">
-            {DOMAINS.map((domain) => (
-                <span
+            {DOMAINS.map((domain, index) => (
+                <motion.span
                     key={domain.key}
+                    {...arrive("pop", 0.6 + index * 0.09)}
                     className={cn(
                         "flex size-[1em] items-center justify-center rounded-full border-2 border-white not-first:-ml-[0.1875em] xl:border-3",
                         domain.discClass,
                     )}
                 >
                     <Icon icon={domain.icon} className="size-[0.47em]" />
-                </span>
+                </motion.span>
             ))}
         </span>
     );

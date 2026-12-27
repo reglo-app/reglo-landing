@@ -1,6 +1,8 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import { motion } from "motion/react";
 
 import { Logo } from "@/components/layout/logo";
+import { item } from "@/components/motion/reveal";
 import {
     monthlyPrice,
     type Billing,
@@ -38,7 +40,8 @@ export function PlanCard({
     const price = monthlyPrice(plan, billing);
 
     return (
-        <li
+        <motion.li
+            {...item()}
             data-selected={selected || undefined}
             className={cn(
                 "group/plan relative rounded-3xl p-5 transition-colors duration-300 ease-out motion-reduce:transition-none sm:p-6 lg:p-8 xl:rounded-4xl xl:p-9",
@@ -100,7 +103,7 @@ export function PlanCard({
                     </Button>
                 </div>
             </div>
-        </li>
+        </motion.li>
     );
 }
 

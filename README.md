@@ -5,7 +5,7 @@ separate repository.
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS v4, Hugeicons. Same versions,
+Next.js (App Router), TypeScript, Tailwind CSS v4, Motion, Hugeicons. Same versions,
 icons and buttons as the application.
 
 ## Run it locally
@@ -39,9 +39,21 @@ src/app/                 page, 404, layout, share image, colour tokens (theme.cs
 src/components/ui/       button, icon
 src/components/layout/   header and mobile menu
 src/components/hero/     hero section
+src/components/intro/    opening of the home page (curtain, arrival of the hero)
+src/components/motion/   entrances of the sections
 src/components/blog/     articles and interviews
 src/lib/                 links, QHSE domains
 ```
+
+## Animations
+
+Made with [Motion](https://motion.dev). Spread `reveal()` on a `motion` element
+to make it come in when it gets on screen; `cascade()` on a parent and `item()`
+on its children bring them in one by one. Server components import `motion` from
+`motion/react-client`. These helpers set `data-motion`, so that `globals.css`
+shows everything at once for visitors who ask for less motion.
+
+The opening of the home page plays on the first visit and on a reload.
 
 ## Blog
 

@@ -142,6 +142,30 @@
         }
     }
 
+    /* Opening of the home page: the limbs of the logo are drawn, then its
+       petals pop (delays are set in opening.tsx). */
+    --animate-logo-rise: logo-rise 1s var(--ease-shrink) both;
+    --animate-logo-limb: logo-limb 650ms ease-in-out both;
+    --animate-logo-petal: logo-petal 500ms var(--ease-bounce) both;
+    @keyframes logo-rise {
+        from {
+            transform: translateY(15%);
+        }
+    }
+    @keyframes logo-limb {
+        from {
+            stroke-dashoffset: 1;
+        }
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+    @keyframes logo-petal {
+        from {
+            transform: scale(0);
+        }
+    }
+
     /* Mobile menu: the panel unrolls from the top bar, then its content
        rises line by line (delays are set in mobile-menu.tsx). */
     --animate-menu-in: menu-in 600ms cubic-bezier(0.22, 1, 0.36, 1);

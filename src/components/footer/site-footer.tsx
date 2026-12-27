@@ -1,8 +1,11 @@
 import { Location01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import * as motion from "motion/react-client";
 
 import { NewsletterForm } from "@/components/footer/newsletter-form";
 import { SocialLogo } from "@/components/footer/social-logos";
 import { Logo } from "@/components/layout/logo";
+import { reveal } from "@/components/motion/reveal";
+import { Uncovered } from "@/components/motion/uncovered";
 import { Icon } from "@/components/ui/icon";
 import {
     CONTACT_EMAIL,
@@ -31,50 +34,57 @@ export function SiteFooter() {
         <footer
             id={SECTION_IDS.contact}
             data-dark-panel
-            className="on-dark bg-green-dusk px-5 pt-12 pb-6 text-white md:px-10 md:pt-16 xl:px-20 xl:pt-20 xl:pb-7"
+            className="on-dark bg-green-dusk overflow-clip px-5 pt-12 pb-6 text-white md:px-10 md:pt-16 xl:px-20 xl:pt-20 xl:pb-7"
         >
-            <div className="flex flex-col gap-14 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-                <div className="w-full max-w-[30rem] min-w-0">
-                    <LogoTile />
-                    <NewsletterForm className="mt-6" />
+            <Uncovered>
+                <div className="flex flex-col gap-14 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+                    <div className="w-full max-w-[30rem] min-w-0">
+                        <motion.div {...reveal("pop")} className="w-fit">
+                            <LogoTile />
+                        </motion.div>
+                        <NewsletterForm className="mt-6" />
+                    </div>
+                    <nav
+                        aria-label="Pied de page"
+                        className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(3,auto)] sm:justify-between lg:-mb-1.5 lg:gap-x-12 2xl:gap-x-20"
+                    >
+                        {FOOTER_LINKS.map(({ title, links }) => (
+                            <div key={title}>
+                                <h2 className={COLUMN_TITLE}>{title}</h2>
+                                <ul className="mt-2">
+                                    {links.map(({ label, href }) => (
+                                        <li key={label} className="py-1.5">
+                                            <a
+                                                href={href}
+                                                className={`link-underline whitespace-nowrap ${COLUMN_LINK}`}
+                                            >
+                                                {label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                        <ContactColumn />
+                    </nav>
                 </div>
-                <nav
-                    aria-label="Pied de page"
-                    className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(3,auto)] sm:justify-between lg:-mb-1.5 lg:gap-x-12 2xl:gap-x-20"
-                >
-                    {FOOTER_LINKS.map(({ title, links }) => (
-                        <div key={title}>
-                            <h2 className={COLUMN_TITLE}>{title}</h2>
-                            <ul className="mt-2">
-                                {links.map(({ label, href }) => (
-                                    <li key={label} className="py-1.5">
-                                        <a
-                                            href={href}
-                                            className={`link-underline whitespace-nowrap ${COLUMN_LINK}`}
-                                        >
-                                            {label}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                    <ContactColumn />
-                </nav>
-            </div>
 
-            <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/20 pt-6 text-[0.9375rem] xl:mt-14 xl:text-base">
-                <p>© {new Date().getFullYear()} Réglo - Tous droits réservés</p>
-                <ul className="flex flex-wrap gap-x-7 gap-y-2">
-                    {LEGAL_LINKS.map(({ label, href }) => (
-                        <li key={label}>
-                            <a href={href} className="link-underline">
-                                {label}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </div>
+                <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/20 pt-6 text-[0.9375rem] xl:mt-14 xl:text-base">
+                    <p>
+                        © {new Date().getFullYear()} Réglo - Tous droits
+                        réservés
+                    </p>
+                    <ul className="flex flex-wrap gap-x-7 gap-y-2">
+                        {LEGAL_LINKS.map(({ label, href }) => (
+                            <li key={label}>
+                                <a href={href} className="link-underline">
+                                    {label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </Uncovered>
         </footer>
     );
 }

@@ -1,5 +1,7 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import * as motion from "motion/react-client";
 
+import { reveal } from "@/components/motion/reveal";
 import { Included } from "@/components/pricing/included";
 import { PlanPicker } from "@/components/pricing/plan-picker";
 import { Highlight } from "@/components/ui/highlight";
@@ -11,10 +13,11 @@ export function PricingSection() {
         <section
             id={SECTION_IDS.pricing}
             aria-labelledby="pricing-title"
-            className="px-5 py-18 md:py-24 xl:px-12"
+            className="overflow-x-clip px-5 py-18 md:py-24 xl:px-12"
         >
             <div className="mx-auto max-w-[76rem]">
-                <h2
+                <motion.h2
+                    {...reveal()}
                     id="pricing-title"
                     className="text-center font-display text-[min(8.2vw,3rem)] leading-[1.1] font-black tracking-[-0.01em] text-balance uppercase"
                 >
@@ -22,11 +25,14 @@ export function PricingSection() {
                     <span className="whitespace-nowrap">
                         à vos <Highlight>besoins</Highlight>
                     </span>
-                </h2>
-                <p className="mx-auto mt-5 max-w-[38rem] text-center text-[1.0625rem] leading-normal text-balance text-green-600 md:text-lg">
+                </motion.h2>
+                <motion.p
+                    {...reveal("below", 0.1)}
+                    className="mx-auto mt-5 max-w-[38rem] text-center text-[1.0625rem] leading-normal text-balance text-green-600 md:text-lg"
+                >
                     La même plateforme pour tous, à un prix qui suit la taille
                     de votre entreprise.
-                </p>
+                </motion.p>
 
                 <PlanPicker />
                 <Included />

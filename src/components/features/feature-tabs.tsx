@@ -2,8 +2,10 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 
 import { FEATURES, type Feature } from "@/components/features/features";
+import { cascade, item, reveal } from "@/components/motion/reveal";
 import { Icon } from "@/components/ui/icon";
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
@@ -45,7 +47,8 @@ export function FeatureTabs({ children }: { children: React.ReactNode }) {
         >
             <div className="flex flex-col xl:justify-between">
                 {children}
-                <div
+                <motion.div
+                    {...cascade()}
                     role="tablist"
                     aria-label="Ce que fait Réglo"
                     onKeyDown={onKeyDown}
@@ -67,12 +70,15 @@ export function FeatureTabs({ children }: { children: React.ReactNode }) {
                             }
                         />
                     ))}
-                </div>
+                </motion.div>
             </div>
 
             {/* The panels share one cell, over one background that takes the
                 colours of the open tab. */}
-            <div className="mt-5 grid sm:mx-auto sm:w-full sm:max-w-[50rem] xl:mx-0 xl:mt-0 xl:max-w-none">
+            <motion.div
+                {...reveal("tilted")}
+                className="mt-5 grid sm:mx-auto sm:w-full sm:max-w-[50rem] xl:mx-0 xl:mt-0 xl:max-w-none"
+            >
                 <div
                     aria-hidden="true"
                     className={cn(
@@ -106,7 +112,7 @@ export function FeatureTabs({ children }: { children: React.ReactNode }) {
                         </div>
                     </div>
                 ))}
-            </div>
+            </motion.div>
         </div>
     );
 }
@@ -138,7 +144,8 @@ function Tab({
     onTimeUp,
 }: TabProps) {
     return (
-        <button
+        <motion.button
+            {...item()}
             ref={ref}
             type="button"
             role="tab"
@@ -174,7 +181,7 @@ function Tab({
                     />
                 )}
             </span>
-        </button>
+        </motion.button>
     );
 }
 

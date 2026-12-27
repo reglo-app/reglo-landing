@@ -1,6 +1,8 @@
 import { type ReactNode } from "react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import * as motion from "motion/react-client";
 
+import { item as entrance, type Entrance } from "@/components/motion/reveal";
 import { type NewsItem } from "@/components/news/news";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -8,6 +10,8 @@ import { cn } from "@/lib/utils";
 
 type NewsCardProps = {
     item: NewsItem;
+    /** Side it comes from when the section gets on screen. */
+    from: Entrance;
     /** Anchor, for a link that leads straight to the card. */
     id?: string;
     /** The interview: large, white text on green. */
@@ -23,6 +27,7 @@ type NewsCardProps = {
  */
 export function NewsCard({
     item,
+    from,
     id,
     featured = false,
     children,
@@ -31,7 +36,8 @@ export function NewsCard({
     const { type, icon, title, action } = item;
 
     return (
-        <article
+        <motion.article
+            {...entrance(from)}
             id={id}
             className={cn(
                 "group/news @container relative scroll-mt-6 isolate flex flex-col overflow-hidden rounded-3xl p-5 sm:p-6 lg:p-7 xl:rounded-4xl xl:p-9",
@@ -76,6 +82,6 @@ export function NewsCard({
                     </Button>
                 </a>
             </div>
-        </article>
+        </motion.article>
     );
 }

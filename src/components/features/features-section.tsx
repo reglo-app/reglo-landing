@@ -1,4 +1,7 @@
+import * as motion from "motion/react-client";
+
 import { FeatureTabs } from "@/components/features/feature-tabs";
+import { reveal } from "@/components/motion/reveal";
 import { Highlight } from "@/components/ui/highlight";
 import { SECTION_IDS } from "@/lib/links";
 
@@ -11,7 +14,7 @@ export function FeaturesSection() {
         >
             <div className="mx-auto max-w-[80rem]">
                 <FeatureTabs>
-                    <div className="max-xl:text-center">
+                    <motion.div {...reveal()} className="max-xl:text-center">
                         <h2
                             id="features-title"
                             className="font-display text-[min(8.2vw,3rem)] leading-[1.1] font-black tracking-[-0.01em] text-brand-teal uppercase"
@@ -28,7 +31,7 @@ export function FeaturesSection() {
                         <p className="mt-4 text-[1.0625rem] leading-normal text-green-600 md:text-lg">
                             Fini Excel, place à Réglo.
                         </p>
-                    </div>
+                    </motion.div>
                 </FeatureTabs>
             </div>
         </section>

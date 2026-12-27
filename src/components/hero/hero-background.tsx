@@ -1,3 +1,7 @@
+import * as motion from "motion/react-client";
+
+import { arrive } from "@/components/intro/intro";
+
 /**
  * Decorative background of the hero: soft lights and the ribbon curve of the
  * brand. The curves are the Figma vectors, inlined because they are
@@ -12,7 +16,8 @@ export function HeroBackground() {
             <div className="absolute -top-[5.625rem] left-[11.875rem] h-[16.875rem] w-[25.3125rem] rounded-full bg-brand-blue/22 blur-[45px] md:-top-[12.5rem] md:left-auto md:-right-[18.5rem] md:h-[37.5rem] md:w-[56.25rem] md:blur-[100px]" />
             <div className="absolute -bottom-[0.6875rem] left-1/2 h-[31.25rem] w-[56.25rem] -translate-x-1/2 rounded-full bg-mint/35 blur-[100px] max-md:hidden" />
 
-            <svg
+            <motion.svg
+                {...arrive("draw", 0.2)}
                 viewBox="0 0 1680 1309"
                 preserveAspectRatio="none"
                 fill="none"
@@ -25,8 +30,9 @@ export function HeroBackground() {
                     strokeLinejoin="round"
                     className="stroke-[1.5rem] xl:stroke-[2rem]"
                 />
-            </svg>
-            <svg
+            </motion.svg>
+            <motion.svg
+                {...arrive("draw", 0.2)}
                 viewBox="0 0 440 322"
                 preserveAspectRatio="none"
                 fill="none"
@@ -38,7 +44,7 @@ export function HeroBackground() {
                     vectorEffect="non-scaling-stroke"
                     strokeLinecap="round"
                 />
-            </svg>
+            </motion.svg>
         </div>
     );
 }

@@ -74,6 +74,35 @@
     }
 }
 
+/*
+ * Animations of the page (Motion). `data-motion` marks what waits hidden or out
+ * of place for its entrance; this utility puts it in its final state.
+ */
+@utility motion-settled {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+}
+
+@layer base {
+    @media (prefers-reduced-motion: reduce) {
+        [data-motion] {
+            @apply motion-settled;
+        }
+        [data-curtain] {
+            display: none;
+        }
+    }
+    /* Set by the script of src/components/intro/intro.ts. */
+    html[data-intro="skip"] [data-motion="intro"],
+    html[data-intro="static"] [data-motion] {
+        @apply motion-settled;
+    }
+    html:is([data-intro="skip"], [data-intro="static"]) [data-curtain] {
+        display: none;
+    }
+}
+
 @layer base {
     html {
         @apply font-sans;

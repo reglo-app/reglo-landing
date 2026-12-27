@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import {
     ArrowRight02Icon,
     MinusSignIcon,
@@ -10,12 +11,16 @@ import {
 
 import { PANELS, type Panel } from "@/components/benefits/panels";
 import { ReportSheet } from "@/components/benefits/report-sheet";
+import { item, type Entrance } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
 /** Same width as the `xl` breakpoint, where the panels are side by side. */
 const SIDE_BY_SIDE = "(min-width: 71.875rem)";
+
+/** The side panels come from their side, the middle one from below. */
+const ENTRANCES = ["left", "below", "right"] as const;
 
 /** Crossing a panel on the way to another one does not open it. */
 const HOVER_DELAY_MS = 80;
@@ -46,10 +51,11 @@ export function BenefitPanels() {
             {/* Share of the row of a closed and of an open panel. The faces use
                 the final widths, so the text does not reflow while moving. */}
             <div className="flex flex-col gap-3 [--closed:calc((100cqw-2rem)*0.2016)] [--open:calc((100cqw-2rem)*0.5968)] xl:h-[31rem] xl:flex-row xl:gap-4">
-                {PANELS.map((panel) => (
+                {PANELS.map((panel, index) => (
                     <PanelCard
                         key={panel.key}
                         panel={panel}
+                        from={ENTRANCES[index]}
                         open={open === panel.key}
                         onHover={(event) => openOnHover(event, panel.key)}
                         onLeave={() => clearTimeout(hoverTimer.current)}
@@ -71,6 +77,7 @@ const HIDDEN = "grid-rows-[0fr] opacity-0 xl:duration-200";
 
 type PanelCardProps = {
     panel: Panel;
+    from: Entrance;
     open: boolean;
     onHover: (event: PointerEvent) => void;
     onLeave: () => void;
@@ -80,6 +87,7 @@ type PanelCardProps = {
 
 function PanelCard({
     panel,
+    from,
     open,
     onHover,
     onLeave,
@@ -99,7 +107,8 @@ function PanelCard({
         );
 
     return (
-        <article
+        <motion.article
+            {...item(from)}
             aria-labelledby={`${id}-title`}
             onPointerEnter={onHover}
             onPointerLeave={onLeave}
@@ -224,7 +233,7 @@ function PanelCard({
                     </button>
                 </div>
             </div>
-        </article>
+        </motion.article>
     );
 }
 

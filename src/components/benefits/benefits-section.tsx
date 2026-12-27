@@ -1,16 +1,30 @@
+import * as motion from "motion/react-client";
+
 import { BenefitPanels } from "@/components/benefits/benefit-panels";
+import { GrowingSection } from "@/components/motion/growing-section";
+import { EASE_SHRINK, cascade, reveal } from "@/components/motion/reveal";
 import { Highlight } from "@/components/ui/highlight";
 import { SECTION_IDS } from "@/lib/links";
 
+/** The ribbon unrolls behind the panels while they come in. */
+const UNROLL = {
+    hidden: { clipPath: "inset(-20% 100% -20% 0%)" },
+    shown: {
+        clipPath: "inset(-20% 0% -20% 0%)",
+        transition: { duration: 1.8, ease: EASE_SHRINK, delay: 0.3 },
+    },
+};
+
 export function BenefitsSection() {
     return (
-        <section
+        <GrowingSection
             id={SECTION_IDS.benefits}
             aria-labelledby="benefits-title"
             data-dark-panel
             className="on-dark bg-green-panel overflow-x-clip px-5 py-18 text-white md:py-24 xl:px-12"
         >
-            <h2
+            <motion.h2
+                {...reveal()}
                 id="benefits-title"
                 className="text-center font-display text-[min(8.2vw,3rem)] leading-[1.1] font-black tracking-[-0.01em] text-balance uppercase"
             >
@@ -21,19 +35,24 @@ export function BenefitsSection() {
                     </span>{" "}
                     votre QHSE
                 </span>
-            </h2>
-            <div className="relative -mx-5 mt-7 px-5 md:mt-12 xl:-mx-12 xl:px-12">
+            </motion.h2>
+            <motion.div
+                {...cascade(0.12)}
+                className="relative -mx-5 mt-7 px-5 md:mt-12 xl:-mx-12 xl:px-12"
+            >
                 <Ribbon />
                 <BenefitPanels />
-            </div>
-        </section>
+            </motion.div>
+        </GrowingSection>
     );
 }
 
 /** Light ribbon passing behind the panels, seen in the gaps and the margins. */
 function Ribbon() {
     return (
-        <svg
+        <motion.svg
+            data-motion="reveal"
+            variants={UNROLL}
             aria-hidden="true"
             viewBox="0 0 1876 304"
             preserveAspectRatio="none"
@@ -45,6 +64,6 @@ function Ribbon() {
                 vectorEffect="non-scaling-stroke"
                 className="stroke-[1.75rem]"
             />
-        </svg>
+        </motion.svg>
     );
 }
