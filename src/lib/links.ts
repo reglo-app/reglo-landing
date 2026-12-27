@@ -39,12 +39,6 @@ const DEMO_BODY = [
 /** E-mail already filled in: there is no booking tool yet. */
 export const DEMO_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(DEMO_SUBJECT)}&body=${encodeURIComponent(DEMO_BODY)}`;
 
-/** Same for the newsletter: the visitor sends the request by e-mail. */
-export function newsletterUrl(email: string) {
-    const body = `Bonjour,\r\n\r\nJe souhaite recevoir la newsletter de Réglo à cette adresse : ${email}`;
-    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Inscription à la newsletter Réglo")}&body=${encodeURIComponent(body)}`;
-}
-
 export const SOCIAL_URLS = {
     linkedin: "https://www.linkedin.com/company/reglo-qhse",
     instagram: "https://www.instagram.com/reglo.qhse/",

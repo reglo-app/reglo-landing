@@ -6,6 +6,12 @@ services:
         image: ghcr.io/reglo-app/reglo-landing:${IMAGE_TAG:?Set IMAGE_TAG in .env}
         container_name: landing-web
         restart: unless-stopped
+        environment:
+            # Newsletter (see .env.example). Without them, the form answers
+            # that the subscription failed.
+            BREVO_API_KEY: ${BREVO_API_KEY:-}
+            BREVO_NEWSLETTER_LIST_ID: ${BREVO_NEWSLETTER_LIST_ID:-}
+            BREVO_NEWSLETTER_TEMPLATE_ID: ${BREVO_NEWSLETTER_TEMPLATE_ID:-}
         healthcheck:
             test:
                 [

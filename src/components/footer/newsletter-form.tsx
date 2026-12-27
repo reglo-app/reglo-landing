@@ -1,27 +1,26 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState } from "react";
 
+import { subscribeToNewsletter, type NewsletterState } from "@/app/actions";
 import { Button } from "@/components/ui/button";
-import { newsletterUrl } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
-/**
- * There is no newsletter service yet: the form opens an e-mail that is already
- * written, and says so. Replace `newsletterUrl` once there is one.
- */
-export function NewsletterForm({ className }: { className?: string }) {
-    const [sent, setSent] = useState(false);
+const INITIAL_STATE: NewsletterState = {
+    status: "idle",
+    message: "",
+    email: "",
+};
 
-    function subscribe(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const email = new FormData(event.currentTarget).get("email");
-        window.location.assign(newsletterUrl(String(email)));
-        setSent(true);
-    }
+/** Brevo then sends an e-mail: its link confirms the subscription. */
+export function NewsletterForm({ className }: { className?: string }) {
+    const [state, formAction, pending] = useActionState(
+        subscribeToNewsletter,
+        INITIAL_STATE,
+    );
 
     return (
-        <form onSubmit={subscribe} className={cn("relative", className)}>
+        <form action={formAction} className={cn("relative", className)}>
             <label
                 htmlFor="newsletter-email"
                 className="block text-[1.375rem] leading-[1.25] font-medium sm:text-[24px]"
@@ -41,21 +40,33 @@ export function NewsletterForm({ className }: { className?: string }) {
                     required
                     autoComplete="email"
                     placeholder="Votre e-mail"
+                    defaultValue={state.email}
+                    aria-invalid={state.status === "error" || undefined}
+                    aria-describedby="newsletter-status"
                     className="h-11 min-w-0 flex-1 bg-transparent px-3.5 text-[1.0625rem] outline-none placeholder:text-green-600"
                 />
                 <Button
                     type="submit"
+                    disabled={pending}
                     className="px-4 text-base focus-visible:outline-focus-ring!"
                 >
-                    S’inscrire
+                    {pending ? "Envoi…" : "S’inscrire"}
                 </Button>
             </div>
+            {/* Trap for robots: people never see nor reach this field. */}
+            <div aria-hidden="true" className="hidden">
+                <input name="website" tabIndex={-1} autoComplete="off" />
+            </div>
             <p
+                id="newsletter-status"
                 role="status"
-                className="text-[0.9375rem] not-empty:mt-2 md:absolute md:top-full"
+                className="mt-2.5 text-[0.9375rem] text-balance lg:absolute lg:top-full"
             >
-                {sent &&
-                    "Votre messagerie s’ouvre : envoyez l’e-mail pour confirmer."}
+                {state.message || (
+                    <span className="text-green-200">
+                        Désinscription en un clic, à tout moment.
+                    </span>
+                )}
             </p>
         </form>
     );

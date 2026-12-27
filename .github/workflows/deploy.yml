@@ -101,6 +101,7 @@ jobs:
                   trap 'docker logout ghcr.io' EXIT
                   cd ${{ env.TARGET_DIR }}
                   touch .env
+                  chmod 600 .env
                   grep -q '^IMAGE_TAG=' .env || echo 'IMAGE_TAG=' >> .env
                   sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=${{ github.sha }}/" .env
                   docker compose pull

@@ -42,6 +42,13 @@ src/components/hero/     hero section
 src/lib/                 links, QHSE domains
 ```
 
+## Newsletter
+
+The form of the footer asks Brevo to send a confirmation e-mail. The address
+joins the list once the link of the e-mail is clicked, and Brevo then opens
+`/newsletter/confirmation`. It needs the `BREVO_*` variables of `.env.example`,
+in `.env.local` here and in `/srv/reglo-landing/.env` on the server.
+
 ## Deployment
 
 Each push to `main` runs the **Deploy** workflow: checks, Docker image pushed to
