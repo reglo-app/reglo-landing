@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -38,7 +38,10 @@ describe("NewsletterForm", () => {
         const address = await screen.findByText("lea@exemple.fr");
         expect(request).toHaveBeenCalledWith("lea@exemple.fr");
         expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-        expect(address.closest("[tabindex]")).toHaveFocus();
+        // The focus moves just after the answer is shown.
+        await waitFor(() =>
+            expect(address.closest("[tabindex]")).toHaveFocus(),
+        );
     });
 
     it("gives the field back to correct the address", async () => {
