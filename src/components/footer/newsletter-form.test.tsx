@@ -35,9 +35,26 @@ describe("NewsletterForm", () => {
     it("asks to confirm with the e-mail that was sent", async () => {
         await subscribe("lea@exemple.fr");
 
-        expect(await screen.findByText(/Cliquez sur le lien/)).toBeVisible();
+        const address = await screen.findByText("lea@exemple.fr");
         expect(request).toHaveBeenCalledWith("lea@exemple.fr");
-        expect(screen.getByLabelText(/L’actualité QHSE/)).toHaveValue("");
+        expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+        expect(address.closest("[tabindex]")).toHaveFocus();
+    });
+
+    it("gives the field back to correct the address", async () => {
+        await subscribe("lea@exmple.fr");
+        const user = userEvent.setup();
+        await user.click(
+            await screen.findByRole("button", { name: "corrigez l’adresse" }),
+        );
+
+        const field = screen.getByLabelText(/L’actualité QHSE/);
+        expect(field).toHaveValue("lea@exmple.fr");
+        expect(field).toHaveFocus();
+        await user.clear(field);
+        await user.type(field, "lea@exemple.fr{Enter}");
+        expect(await screen.findByText("lea@exemple.fr")).toBeVisible();
+        expect(request).toHaveBeenLastCalledWith("lea@exemple.fr");
     });
 
     it("keeps the address when the subscription fails", async () => {

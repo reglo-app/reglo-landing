@@ -110,6 +110,38 @@
         }
     }
 
+    /* Newsletter: the button stretches over the field, its icon pops. The
+       starting width is the one of the button. */
+    --animate-bar-fill: bar-fill 600ms var(--ease-shrink);
+    @keyframes bar-fill {
+        from {
+            clip-path: inset(
+                0.4rem 0.4rem 0.4rem calc(100% - 6.4rem) round 0.875rem
+            );
+        }
+        to {
+            clip-path: inset(0 round 1.125rem);
+        }
+    }
+    --animate-pop: pop 500ms 150ms var(--ease-bounce) backwards;
+    @keyframes pop {
+        from {
+            opacity: 0;
+            transform: scale(0.4) rotate(-20deg);
+        }
+    }
+    --animate-shake: shake 400ms ease-in-out;
+    @keyframes shake {
+        20%,
+        60% {
+            transform: translateX(-0.375rem);
+        }
+        40%,
+        80% {
+            transform: translateX(0.375rem);
+        }
+    }
+
     /* Mobile menu: the panel unrolls from the top bar, then its content
        rises line by line (delays are set in mobile-menu.tsx). */
     --animate-menu-in: menu-in 600ms cubic-bezier(0.22, 1, 0.36, 1);

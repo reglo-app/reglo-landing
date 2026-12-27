@@ -2,28 +2,23 @@
 
 import { isEmail, requestSubscription } from "@/lib/newsletter";
 
-/** The messages stay short: there is room for one line in the footer. */
 export type NewsletterState = {
     status: "idle" | "sent" | "error";
+    /** Only for an error, and short: there is room for one line. */
     message: string;
-    /** Given back after an error, so that it does not have to be typed again. */
+    /** Shown once sent, or given back to be corrected after an error. */
     email: string;
-};
-
-const SENT: NewsletterState = {
-    status: "sent",
-    message: "Cliquez sur le lien reçu par e-mail pour confirmer.",
-    email: "",
 };
 
 export async function subscribeToNewsletter(
     _previous: NewsletterState,
     formData: FormData,
 ): Promise<NewsletterState> {
-    // Hidden field: only robots fill it in. They get the usual answer.
-    if (formData.get("website")) return SENT;
-
     const email = String(formData.get("email") ?? "").trim();
+    const sent: NewsletterState = { status: "sent", message: "", email };
+    // Hidden field: only robots fill it in. They get the usual answer.
+    if (formData.get("website")) return sent;
+
     if (!isEmail(email)) {
         return {
             status: "error",
@@ -31,7 +26,7 @@ export async function subscribeToNewsletter(
             email,
         };
     }
-    if (await requestSubscription(email)) return SENT;
+    if (await requestSubscription(email)) return sent;
     return {
         status: "error",
         message: "L’inscription a échoué. Réessayez un peu plus tard.",
